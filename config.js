@@ -9,5 +9,5 @@ window.KIWIKI_CONFIG = {
     appId: "1:979560655559:web:8da26afdc4c6b433a96ce2"
   },
   // Your user ID. Sign in once, copy the ID the sign-in screen shows you, paste it here.
-  ownerUid: ""
+  ownerUid: "cROD51Pf6EMnBADmhmRfPyDbADv1"
 };
