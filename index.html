@@ -54,7 +54,7 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .why{margin-top:14px;padding:16px;border-radius:20px;background:var(--card);border:2px dashed var(--loud)}
 .tile svg{overflow:visible}
-.tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100% - 16px);padding:5px 14px;border-radius:999px;font:600 clamp(15px,2.2vw,20px)/1.2 Fredoka,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none;color:#16140d;background:#b9dd5c}
+.tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 8px);padding:5px 12px;border-radius:999px;font:600 clamp(15px,2.2vw,20px)/1.2 Fredoka,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none;color:#16140d;background:#b9dd5c}
 .tag.l{background:#6b4a2b;color:#fff}.tag.e{background:var(--gold)}.tag small{display:block;font:italic 400 13px "Nunito Sans",sans-serif}
 .fx .rind{fill:none;stroke:#6b4a2b;stroke-width:.13}.fx .in{fill:none;stroke:#8cba2f;stroke-width:.42}.fx .fl{fill:#b9dd5c}.fx .co{fill:#f6f7e2}.fx .sd{fill:#1d1a12}
 .fx .bd{fill:#7a5532}.fx .ft{fill:none;stroke:#4c3219;stroke-width:.045;stroke-linecap:round}.fx .bk{fill:none;stroke:#f2c230;stroke-width:.085;stroke-linecap:round;stroke-linejoin:round}.fx .wv{fill:none;stroke:var(--loud);stroke-width:.05;stroke-linecap:round}
@@ -68,6 +68,21 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .fx .grow{transform-box:fill-box;animation:gr .3s cubic-bezier(.2,1.8,.4,1) .08s both}@keyframes gr{from{transform:scale(.2);opacity:0}}
 .fx .wv{animation:wv .5s ease-out both}@keyframes wv{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 .tag{animation:tg .35s cubic-bezier(.2,1.7,.4,1) .15s both}@keyframes tg{from{opacity:0;transform:translate(-50%,16px) scale(.7)}}}
+.prac .arena{max-width:640px}.prac #prac{max-width:640px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.gq{display:grid;gap:10px;align-content:start}.gt{font:600 20px/1.25 Fredoka,sans-serif;margin:0}.opts{display:grid;gap:8px}.opts button{text-align:left;border-radius:14px;border-color:var(--line);line-height:1.35}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rep{padding:10px 14px;border-radius:12px;background:var(--bg);border-left:6px solid var(--gold)}.rep.y{border-color:var(--flesh)}.gq .bar{margin-top:0}
+.map{width:100%;border-collapse:collapse;margin-top:10px}.map td{padding:9px 10px 9px 0;border-top:2px solid var(--line);vertical-align:top;width:50%}.map td+td{font-weight:700}
+.words{grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);font-size:16px;gap:10px 18px}
+#tour{position:fixed;z-index:20;bottom:16px;right:16px;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow:auto;background:#16140d;color:#f1eee2;border:2px solid var(--gold);border-radius:16px;padding:12px 16px 14px;display:grid;gap:9px;line-height:1.5}
+#tour[hidden]{display:none}#tour p{margin:0}#tour button{background:transparent;color:#f1eee2;border-color:#8d8671}#tour .go{background:var(--gold);color:#16140d;border-color:var(--gold)}#tour :focus-visible{outline-color:#fff}
+#tour h2{font-size:23px;margin:0}#tour h2:focus{outline:0}#tour code{background:#3b3627}
+#tour .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#c9c2a9}#tour .hd button{border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px;min-height:36px;font-size:14px}
+#tour .pg{height:6px;border-radius:3px;background:#3b3627;overflow:hidden}#tour .pg i{display:block;height:100%;background:var(--gold)}
+#tour .tk{border-radius:10px;background:#3b3627;padding:9px 12px}#tour .tk.ok{background:#e3f0b8;color:#16140d;font-weight:400;font-size:inherit}#tour .row{display:flex;background:none;border:0;padding:0;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.ring{position:absolute;z-index:4;pointer-events:none;border:4px solid #1f6fe5;border-radius:18px}.ring[hidden]{display:none}.ring b{position:absolute;right:14px;top:-15px;background:#1f6fe5;color:#fff;font-size:13px;line-height:1;padding:6px 9px;border-radius:6px;white-space:nowrap}.ring.w{border-style:dashed;border-width:3px}
+@media(max-width:600px){.tag{font-size:14px;bottom:6px;padding:4px 9px}.tag small{font-size:12px}}
+@media(max-width:700px){#tour{left:0;right:0;bottom:0;width:auto;border-width:2px 0 0;border-radius:16px 16px 0 0;max-height:54dvh;padding:8px 14px 12px;gap:7px;font-size:15px;line-height:1.42}#tour h2{font-size:20px}#tour button{padding:8px 13px}}
 .sea{background:#0c2a33;color:#e9f7f5;border-radius:28px;padding:clamp(14px,2vw,24px);display:grid;gap:12px;align-content:start}
 .sea .muted{color:#a9c9ca}
 .seas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:18px;align-items:start}
@@ -203,11 +218,40 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   </div>
 </div></header>
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#dissect">Dissect</a><a href="#orchard">Orchard</a><a href="#cleavers">Cleavers</a><a href="#birds">Birds</a><a href="#bolinopsises">Bolinopsises</a><a href="#moderate" id="navMod" hidden>Moderate</a><a href="#method">Method</a>
+  <a href="#guide">Guide</a><a href="#dissect">Dissect</a><a href="#orchard">Orchard</a><a href="#cleavers">Cleavers</a><a href="#birds">Birds</a><a href="#bolinopsises">Bolinopsises</a><a href="#moderate" id="navMod" hidden>Moderate</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
+<section data-view="guide" class="band"><div class="wrap">
+  <h2>Guide</h2>
+  <p>Learn by trying. The tour points at the real buttons and gives you small jobs. Practice answers are never saved.</p>
+  <div class="bar"><button class="pri" id="tGo" data-tour="0">Take the guided tour</button><button id="tOver" data-tour="0" hidden>Start from the beginning</button><button data-tour="7">Only show me around</button></div>
+  <p class="muted" id="tInfo"></p>
+  <h3 style="margin-top:28px">Guess first, then read the reply</h3>
+  <div class="two" id="gQs" style="margin-top:12px"></div>
+  <div class="two" style="margin-top:28px;align-items:start">
+    <div class="panel"><h3>An everyday picture: a tasting</h3>
+      <p>Ask someone how sweet a drink is on a scale from 0 to 100, and they struggle. Give them two sips and ask which is sweeter, and they know at once. This site does the same with roundness.</p>
+      <table class="map"><tr><td>A taster</td><td>You</td></tr><tr><td>Two sips side by side</td><td>A pair of kiwis</td></tr><tr><td>“This one is sweeter”</td><td>A dissection</td></tr><tr><td>The panel’s final ranking</td><td>Crowd sweetness</td></tr><tr><td>A meter that measures sugar</td><td>A Cleaver</td></tr></table>
+      <p>A sugar meter is only good if it agrees with the tasters. A Cleaver is judged the same way.</p></div>
+    <div class="panel"><h3>Words</h3><dl class="words">
+      <dt>Kiwi</dt><dd>One shape: a closed outline (윤곽선), shown as a silhouette.</dd>
+      <dt>Sweet, loud</dt><dd>Sweet means it feels rounder. Loud means it feels less round.</dd>
+      <dt>Dissection</dt><dd>One answer of yours: a pick, a tie, or an odd one out.</dd>
+      <dt>Bird</dt><dd>One reason a shape feels loud, described as a species.</dd>
+      <dt>Cleaver</dt><dd>A formula that tries to predict which shape people pick.</dd>
+      <dt>Measure</dt><dd>A number taken from the outline (척도), used to build Cleavers. It is 1 for a perfect circle.</dd>
+      <dt>Sweetness</dt><dd>One score per kiwi, worked out from everyone’s pairwise picks (쌍대 비교).</dd>
+      <dt>Bolinopsis</dt><dd>Several chains, such as a &lt; b &lt; c, that cross at shared kiwis. Named after a comb jelly.</dd>
+      <dt>Knot</dt><dd>Answers that go round in a loop, such as a &lt; b &lt; c &lt; a.</dd></dl></div>
+  </div>
+  <div class="bar" style="margin-top:22px"><button id="gWipe">Clear guide answers and tour</button><span class="muted">This only clears the Guide on this device, never your dissections.</span></div>
+</div></section>
+
 <section data-view="dissect" class="band"><div class="wrap">
+  <div class="note" id="newb" style="margin:0 0 18px" hidden><b>New here?</b> Try a practice round first. It takes about a minute and nothing is saved.
+    <div class="bar" style="margin-top:8px"><button class="pri" data-tour="0">Show me how</button><button data-tour="no">No thanks</button></div></div>
+  <div class="note" id="prac" style="margin:0 0 18px" hidden><b>Practice round.</b> These shapes are made up, and nothing you press here is saved.</div>
   <div class="bar" style="margin-top:0;justify-content:space-between">
     <p class="q" id="prompt">Which one is sweeter?</p>
     <div class="seg" role="group" aria-label="Dissection mode">
@@ -406,6 +450,8 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   </div>
 </div></section>
 </main>
+<div id="ring" class="ring" aria-hidden="true" hidden><b></b></div><div id="ring2" class="ring w" aria-hidden="true" hidden><b></b></div>
+<div id="tour" role="region" aria-label="Guided tour" hidden></div>
 <footer class="band"><div class="wrap">Sweet = closer to the kiwi fruit (the circle). Loud = closer to the kiwi bird. Silhouettes only — no colour or texture to sway the eye.</div></footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -535,7 +581,7 @@ const FC=new Map();
 let K=[],KM=new Map(),ST=null,REJ=new Map();
 const dev=matchMedia('(pointer:coarse)').matches?'touch':'mouse';
 const sess={items:[],loaded:false};
-let myCount=0;
+let myCount=0,prac=null,guideOn=false;const PK=new Map(),kOf=id=>KM.get(id)||PK.get(id);
 
 function tierOf(o){if(!o)return'noob';if(OWNER&&o===OWNER)return'owner';if(roles.admins.includes(o))return'admin';
   if(roles.muted.includes(o))return'muted';if(roles.trusted.includes(o))return'trusted';if(MEMBER.has(o))return'member';return'noob'}
@@ -633,6 +679,7 @@ let shown=new Set(),recent=[],sinceCheck=0;
 const CHECKS=['s13','s14','s07','s04','s12'];
 function remember(ids){recent.push(ids);if(recent.length>3)recent.shift();if(ids.length===2)shown.add(pkey(ids[0],ids[1]));}
 function pickPair(){
+  if(prac){const L=PRAC,i=prac.i++;return{ids:[L[i%5].id,L[(i+1+(i/5|0)%3)%5].id],g:false};}
   while(queue.length){const q=queue.shift();if(!KM.has(q[0])||!KM.has(q[1]))continue;const ids=Math.random()<.5?q:[q[1],q[0]];remember(ids);return{ids,g:false,link:qTot-queue.length};}
   if(++sinceCheck>4&&Math.random()<.12){sinceCheck=0;const l=CHECKS[Math.random()*CHECKS.length|0],g=Math.random()<.5?['s00',l]:[l,'s00'];remember(g);return{ids:g,g:true};}
   const ids=K.map(k=>k.id),had=new Set(shown);for(const it of sess.items)if(it.t==='p'||it.t==='e')had.add(pkey(it.a,it.b));
@@ -644,14 +691,14 @@ function pickPair(){
       return(sg.some(x=>x!==sg[0])?1:0)+1/(1+Math.abs(ST.bt.get(a)-ST.bt.get(b)))+2/(2+ST.cmap.get(a)+ST.cmap.get(b))};
     for(let t=0,bs=val(best);t<4;t++){const q=one(),v=val(q);if(v>bs){bs=v;best=q;}}}
   remember(best);return{ids:best,g:false}}
-function pickTriad(){const near=new Set(recent.flat()),all=K.map(k=>k.id),pool=all.filter(x=>!near.has(x)),L=(pool.length>=3?pool:all).slice();
+function pickTriad(){if(prac){const i=prac.i++;return{ids:[0,1,2].map(k=>PRAC[(i+k)%5].id)};}const near=new Set(recent.flat()),all=K.map(k=>k.id),pool=all.filter(x=>!near.has(x)),L=(pool.length>=3?pool:all).slice();
   for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]];}const ids=L.slice(0,3);remember(ids);return{ids}}
 function deal(re){
   const pick=re?null:mode==='p'?pickPair():pickTriad();
   cur=re?{ids:re.ids,g:re.g,rot:re.rot,sc:re.sc,t0:0,done:false,item:null,redo:true}:{...pick,rot:pick.ids.map(()=>Math.random()*360),sc:pick.ids.map(()=>.8+Math.random()*.32),t0:0,done:false,item:null};
   const ar=$('arena');ar.style.setProperty('--n',cur.ids.length);ar.classList.remove('done');
   const keys=mode==='p'?['←','→']:['1','2','3'];
-  ar.innerHTML=cur.ids.map((id,i)=>`<div class="tile" role="button" tabindex="0" data-i="${i}" aria-label="Shape ${i+1}"><span class="k">${keys[i]}</span>${svg(KM.get(id).pts,cur.rot[i],cur.sc[i],1.75)}</div>`).join('');
+  ar.innerHTML=cur.ids.map((id,i)=>`<div class="tile" role="button" tabindex="0" data-i="${i}" aria-label="Shape ${i+1}"><span class="k">${keys[i]}</span>${svg(kOf(id).pts,cur.rot[i],cur.sc[i],1.75)}</div>`).join('');
   $('why').hidden=true;$('next').disabled=true;$('skip').disabled=false;$('skip').textContent=mode==='p'?'Too close to call':'Skip';
   $('prompt').textContent=mode==='p'?'Which one is sweeter?':'Which one is the odd one out?';
   $('hint').textContent=mode==='p'?'Go with your first feeling. Tap the rounder one, or press ← / →. If they feel equal, press “Too close to call”. Shapes are turned and resized at random on purpose.':'Two of these belong together. Tap the one that doesn\'t, or press 1, 2 or 3. Any reason counts.';
@@ -663,7 +710,7 @@ let fxOn=true,fxId=0;try{fxOn=localStorage.getItem('kkk_fx')!=='0';}catch(e){}
 const drawFx=()=>{$('fxB').textContent='Effects '+(fxOn?'on':'off');$('fxB').setAttribute('aria-pressed',fxOn);};drawFx();
 $('fxB').addEventListener('click',()=>{fxOn=!fxOn;try{localStorage.setItem('kkk_fx',fxOn?'1':'0');}catch(e){}drawFx();});
 // outline as it is shown on screen (turned and resized)
-const placed=i=>{const a=cur.rot[i]*Math.PI/180,c=Math.cos(a)*cur.sc[i],d=Math.sin(a)*cur.sc[i];return KM.get(cur.ids[i]).pts.map(([x,y])=>[x*c-y*d,x*d+y*c])};
+const placed=i=>{const a=cur.rot[i]*Math.PI/180,c=Math.cos(a)*cur.sc[i],d=Math.sin(a)*cur.sc[i];return kOf(cur.ids[i]).pts.map(([x,y])=>[x*c-y*d,x*d+y*c])};
 const F=v=>v.toFixed(3);
 function fruitSvg(P){const n=++fxId,d=path(P),core=path(P.map(([x,y])=>[x*.24,y*.24]));let seeds='';
   for(let k=0;k<96;k+=5){const x=P[k][0]*.45,y=P[k][1]*.45;if(inside([x,y],P)&&edist([x,y],P)>.2)seeds+=`<ellipse class="sd" cx="${F(x)}" cy="${F(y)}" rx=".075" ry=".035" transform="rotate(${F(Math.atan2(y,x)*180/Math.PI)} ${F(x)} ${F(y)})"/>`;}
@@ -679,7 +726,7 @@ function birdSvg(P){const xs=P.map(q=>q[0]),side=Math.max(...xs)>-Math.min(...xs
   return`<g class="bird"><path class="bk grow" d="${legs}"/><path class="bd" d="${path(P)}"/><path class="ft grow" d="${ft}"/><path class="bk grow" d="M${F(h[0])} ${F(h[1])}q${F(side*.34)} .04 ${F(side*.46)} .34"/><circle cx="${F(eye[0])}" cy="${F(eye[1])}" r=".09" fill="#fff"/><circle cx="${F(eye[0]+side*.025)}" cy="${F(eye[1])}" r=".05" fill="#16140d"/></g>${wv}`}
 function effect(i,kind){if(!fxOn)return;const t=document.querySelectorAll('#arena .tile')[i],g=t?.querySelector('svg');if(!g)return;
   if(kind!=='e'){g.classList.add('fx');g.innerHTML='<g transform="translate(0 -.2) scale(.88)">'+(kind==='s'?fruitSvg(placed(i)):birdSvg(placed(i)))+'</g>';}
-  const b=document.createElement('span');b.className='tag '+kind;b.textContent=KM.get(cur.ids[i]).name;t.append(b);}
+  const b=document.createElement('span');b.className='tag '+kind;b.textContent=kOf(cur.ids[i]).name;t.append(b);}
 function nameBird(){const t=document.querySelector('#arena .tag.l');if(!t||mode!=='p')return;t.querySelector('small')?.remove();const tg=cur?.item?.tags||[];if(!tg.length)return;
   const m=document.createElement('small');m.textContent=tg.map(id=>BIRDS.concat(D.species).find(b=>b.id===id)?.name).filter(Boolean).join(', ');t.append(m);}
 function choose(i){
@@ -691,8 +738,8 @@ function choose(i){
   else{tiles[i].classList.add('lose');cur.item={t:'o',k:cur.ids,o:cur.ids[i],rt,ts};}
   cur.ids.forEach((_,k)=>effect(k,(mode==='p')===(k===i)?'s':'l'));
   if(cur.redo)cur.item.redo=1;hist.push({item:cur.item,q:cur,mode});
-  if(myTier()!=='visitor'&&myTier()!=='muted'){if(sess.items.length>=CAP){note('You have reached '+CAP+' dissections — thank you! Further choices are not saved.',true);}else{sess.items.push(cur.item);save();}}
-  myCount++;$('next').disabled=false;$('skip').disabled=true;$('mine').textContent='You have dissected '+myCount+' this visit'+(myTier()==='visitor'||myTier()==='muted'?' (not saved).':'.');drawMine();
+  if(!prac&&myTier()!=='visitor'&&myTier()!=='muted'){if(sess.items.length>=CAP){note('You have reached '+CAP+' dissections — thank you! Further choices are not saved.',true);}else{sess.items.push(cur.item);save();}}
+  myCount++;$('next').disabled=false;$('skip').disabled=true;$('mine').textContent=prac?'Practice, not saved.':'You have dissected '+myCount+' this visit'+(myTier()==='visitor'||myTier()==='muted'?' (not saved).':'.');drawMine();
   $('next').focus({preventScroll:true});
 }
 function drawChips(){const all=BIRDS.concat(D.species.filter(s=>!s.rej));
@@ -704,8 +751,8 @@ $('arena').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const
 $('next').addEventListener('click',()=>{if(cur?.item?.t==='p'&&cur.item.tags.length&&sess.items.includes(cur.item))save();deal();});
 $('skip').addEventListener('click',()=>{if(cur&&!cur.done&&mode==='p'&&!cur.g){const t=myTier();
     const it={t:'e',a:cur.ids[0],b:cur.ids[1],rt:Math.round(performance.now()-cur.t0),ts:Date.now()};if(cur.redo)it.redo=1;hist.push({item:it,q:cur,mode});
-    if(t!=='visitor'&&t!=='muted'&&sess.items.length<CAP){sess.items.push(it);save();}
-    myCount++;drawMine();$('mine').textContent='Counted as a tie'+(t==='visitor'||t==='muted'?' (not saved).':'.');
+    if(!prac&&t!=='visitor'&&t!=='muted'&&sess.items.length<CAP){sess.items.push(it);save();}
+    myCount++;drawMine();$('mine').textContent=prac?'Practice tie, not saved.':'Counted as a tie'+(t==='visitor'||t==='muted'?' (not saved).':'.');
     if(fxOn&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const was=cur;cur.done=true;$('skip').disabled=true;$('arena').classList.add('done');effect(0,'e');effect(1,'e');setTimeout(()=>{if(cur===was)deal();},750);return;}}
   deal();});
 /* ---------- undo and remove your own answers ---------- */
@@ -752,7 +799,7 @@ function render(){if(!ST)return;const t=myTier();
   if(!$('gate').hidden)drawGate();
   $('imp').hidden=t!=='owner';
   $('navMod').hidden=!(t==='trusted'||boss(t));
-  renderOrchard();renderLb();renderBirds();renderBoli();renderMod();drawMine();if(!cur)deal();}
+  renderOrchard();renderLb();renderBirds();renderBoli();renderMod();drawMine();if(!cur)deal();if(guideOn)drawGuide();}
 function renderOrchard(){const s=$('sort').value,L=K.slice();
   if(s==='bt')L.sort((a,b)=>(ST.cmap.get(b.id)?ST.bt.get(b.id):-99)-(ST.cmap.get(a.id)?ST.bt.get(a.id):-99));
   else if(s==='n')L.sort((a,b)=>ST.cmap.get(a.id)-ST.cmap.get(b.id));else L.sort((a,b)=>(b.ts||0)-(a.ts||0));
@@ -867,7 +914,7 @@ function renderBoli(){if(!ST||!document.querySelector('[data-view=bolinopsises]'
 {const V=document.querySelector('[data-view=bolinopsises]');
  const tap=(t)=>{const l=t.closest('[data-lead]');if(l){lead=+l.dataset.lead;bSel=null;V.querySelectorAll('[data-lead]').forEach(b=>b.setAttribute('aria-pressed',b===l));renderBoli();return;}
   const a=t.closest('[data-j]');if(!a)return;const j=+a.dataset.j,n=t.closest('.nd'),b=t.closest('[data-s]');
-  if(t.closest('[data-go]')){queue=BJ[j].todo.slice(0,5);qTot=queue.length;location.hash='#dissect';setMode('p');return;}
+  if(t.closest('[data-go]')){if(G.on)tourLeave();queue=BJ[j].todo.slice(0,5);qTot=queue.length;location.hash='#dissect';setMode('p');return;}
   const nx=n?{j,n:n.dataset.n}:b?{j,s:+b.dataset.s}:null;if(!nx)return;bSel=bSel&&bSel.j===nx.j&&bSel.n===nx.n&&bSel.s===nx.s?null:nx;
   const sx=a.querySelector('.scroll').scrollLeft;renderBoli();const q=V.querySelector(`[data-j="${j}"]`);if(q){q.querySelector('.scroll').scrollLeft=sx;(n?[...q.querySelectorAll('.nd')].find(e=>e.dataset.n===nx.n):q.querySelector(`[data-s="${nx.s}"]`))?.focus({preventScroll:true});}};
  V.addEventListener('click',e=>tap(e.target));V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.nd')){e.preventDefault();tap(e.target);}});}
@@ -1092,11 +1139,101 @@ $('impGo').addEventListener('click',async()=>{let d;try{d=JSON.parse($('impT').v
     $('impMsg').textContent='Imported '+add.length+' kiwis, '+addC.length+' Cleavers and '+its.length+' dissections.';}catch(e){$('impMsg').textContent=fail(e);}});
 
 /* ---------- routing ---------- */
-const VIEWS=['dissect','orchard','cleavers','birds','bolinopsises','moderate','method'];
+const VIEWS=['guide','dissect','orchard','cleavers','birds','bolinopsises','moderate','method'];
 function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dissect';
   document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});renderBoli();}
 addEventListener('hashchange',route);route();
+
+/* ---------- guide and guided tour ---------- */
+// Practice shapes are made up for the tour: no answer about them is ever saved or counted.
+const PRAC=[['Pumpkin',{lob:.06,k:7}],['Pickle',{asp:1.35}],['Pillow',{poly:.55,n:4}],['Pear',{egg:.22}],['Bun',{dent:.14}]].map(([name,p],i)=>({id:'pr:'+i,name,pts:gen(p)}));
+PRAC.forEach(k=>PK.set(k.id,k));
+const QS=[
+ {q:'You pick one shape, and nearly everyone else picks the other. What happens to your answer?',a:[
+  ['It is thrown out.','No. Nobody checks an ordinary pair against a “correct” answer, because there isn’t one. Your disagreement is data: it shows that the pair is hard to call.'],
+  ['It counts like anyone else’s.','Yes. Sweetness is worked out from every pick, with the same weight for each. If people disagree, the two kiwis end up close together.'],
+  ['It lowers my tier.','No. Your tier never depends on agreeing with the crowd about ordinary pairs. Pick what you feel, not what you think others will say.']],ok:1,go:['See the ranking','#orchard']},
+ {q:'You stare at a pair for eight seconds before picking. How much does that answer count?',a:[
+  ['The same everywhere.','Almost. In the sweetness ranking and on the leaderboard it counts fully. On the Bolinopsises page it counts less, because hesitating suggests the two are close.'],
+  ['Less, but only on the Bolinopsises page.','Yes. There it is compared with your own usual time and can drop to a quarter. Everywhere else it counts fully.'],
+  ['Not at all.','It still counts. Only answers under 0.3 seconds are left out, and only on the Bolinopsises page, because nobody can really look that fast.']],ok:1,go:['See the Bolinopsises','#bolinopsises']},
+ {q:'A Cleaver scores 50% on the leaderboard. How good is it?',a:[
+  ['It understands half of roundness.','Not quite. With two shapes to choose from, a formula that knows nothing is still right about half the time.'],
+  ['No better than tossing a coin.','Yes. Two choices, so blind guessing already gets about 50%. What matters is how far above that a Cleaver climbs.'],
+  ['It is about average.','The number looks like the middle of the scale, but it is really the bottom: it is what blind guessing gets.']],ok:1,go:['See the leaderboard','#cleavers']},
+ {q:'The crowd says A < B, B < C, and also C < A. What does that tell us?',a:[
+  ['Somebody made a mistake.','Possibly, and with few answers that is the likeliest reason. But honest answers can also do this, if people compare each pair in a different way.'],
+  ['Roundness is more than one thing.','Possibly. A single score can never produce such a loop. But one slip can too, so the loop has to survive many more answers first.'],
+  ['We can’t tell yet.','Yes. It could be a slip, or a sign that roundness has more than one side. Only more answers to the same three pairs can separate the two.']],ok:2,go:['Look for knots','#bolinopsises']}];
+const G0=()=>({at:0,on:false,end:false,hide:false,q:{}});let G=G0();try{G={...G0(),...JSON.parse(localStorage.getItem('kkk_guide')||'{}')};}catch(e){}
+const saveG=()=>{try{localStorage.setItem('kkk_guide',JSON.stringify(G));}catch(e){}};
+const vnow=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dissect',one=s=>document.querySelector(s);
+const setIn=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}));};
+let keep={};const hold=id=>{if(!(id in keep))keep[id]=$(id).value;},putBack=()=>{for(const id in keep)setIn(id,keep[id]);keep={};};
+const TOUR=[
+ {p:'dissect',s:'#arena',h:'Two shapes, one question',b:'Every shape here is called a kiwi. If it feels rounder it is <b>sweet</b>, like the fruit. If it feels less round it is <b>loud</b>, like the bird. This is a practice round, so nothing you press is saved.',pre(){deal();}},
+ {p:'dissect',s:'#arena',h:'Go with your first feeling',b:'There is no right answer. People’s feelings are the thing being measured, so don’t work it out.',t:'Tap the shape that feels rounder to you.',a:'The one you picked is now a fruit, the other a bird. That picture is only for fun. Your pick is the data.',ok:()=>mode==='p'&&!!cur?.item,go(){choose(Math.random()*2|0);},pre(){if(mode!=='p')setMode('p');else if(cur.done)deal();}},
+ {p:'dissect',s:'#why',h:'Why is the other one loud?',b:'Shapes can fail to feel round in different ways. Each way is a <b>species of bird</b>. Tagging one is optional.',t:'Choose any bird that fits.',a:'Your tag appears under the bird. Tags show which formulas miss which kinds of loudness.',ok:()=>!!cur?.item?.tags?.length,go(){one('#chips button')?.click();},pre(){if(mode!=='p')setMode('p');if(!cur.item){if(cur.done)deal();choose(0);}}},
+ {p:'dissect',s:'#skip',h:'When neither feels rounder',b:'Sometimes two shapes really do feel the same. There is a button for that. Use it sparingly, because a tie says less than a pick.',t:'Press <b>Too close to call</b>.',a:'Counted as a tie, and a new pair came up.',ok:()=>prac?.tie,go(){$('skip').click();},pre(){if(mode!=='p')setMode('p');else if(cur.done)deal();prac.tie=false;}},
+ {p:'dissect',s:'#undoD',h:'Pressed the wrong one?',b:'Everyone slips. You can take back your last answer, or several in a row.',t:'Press <b>Undo</b>.',a:'The last question is back, ready to answer again. For older answers, open <b>Your dissections</b> under the buttons.',ok:()=>prac?.un,go(){$('undoD').click();},pre(){if(mode!=='p')setMode('p');if(!hist.length){if(cur.done)deal();choose(0);}prac.un=false;}},
+ {p:'dissect',s:'#mOdd',see:'#arena',h:'A second kind of question',b:'With three shapes you don’t judge roundness. You say which one doesn’t belong, for any reason you like.',t:'Press <b>Odd one out</b>, then tap the shape that doesn’t belong.',a:'These answers help show whether roundness is one thing or several.',ok:()=>mode==='o'&&!!cur?.item,go(){if(mode!=='o')setMode('o');choose(Math.random()*3|0);},pre(){if(mode!=='p')setMode('p');}},
+ {p:'dissect',s:'#arena',h:'You’re ready for real shapes',b:()=>(uid?'Your next answers will be saved.':'Sign in with Google first if you want your answers saved. The badge at the top opens the sign-in page.')+' The rest of the tour shows what the crowd thinks so far. It’s better to dissect a few pairs first, while your eye is fresh.',real:1,pre(){setMode('p');}},
+ {p:'orchard',s:'#wGen',see:'#prev',h:'Grow your own kiwi',b:'Anyone signed in can add a shape. You can grow one with sliders, draw it, or paste points.',t:'Move the <b>Lumps</b> slider and watch the preview.',a:'The shape and its measures changed together. Nothing is added until you press <b>Plant it</b>.',ok:()=>+$('gLob').value!==0,go(){setIn('gLob',.2);},pre(){$('pGen').click();hold('gLob');setIn('gLob',0);}},
+ {p:'orchard',s:'#orchard',see:'#detail',low:1,h:'The crowd’s ranking',b:'All kiwis, sweetest first. <b>Sweetness</b> comes from everyone’s picks together, not from any formula.',t:'Tap any kiwi.',a:'Its details opened above the ranking, with every measure of its shape.',ok:()=>!!selK,go(){one('#orchard .kc')?.click();},pre(){if(selK){selK=null;renderOrchard();}}},
+ {p:'cleavers',s:'#lb',h:'Cleavers try to predict you',b:'A <b>Cleaver</b> is a formula that scores roundness from the outline alone. Its percentage says how often it agrees with people’s picks. Before you call 50% half good, think about what a coin would get.'},
+ {p:'cleavers',s:'#cExpr',see:'#cOut',h:'Write one yourself',b:'You build a Cleaver from ready-made measures, such as <code>iso</code> or <code>bend</code>. Each measure is 1 for a perfect circle.',t:'Type a formula, for example <code>iso * bend ^ 0.5</code>.',a:'It is checked while you type. It joins the board only when you press <b>Submit</b>.',ok:()=>$('cExpr').value.trim().length>3,go(){setIn('cExpr','iso * bend ^ 0.5');},pre(){hold('cExpr');setIn('cExpr','');}},
+ {p:'birds',s:'#species',h:'A field guide to loudness',b:'Your bird tags collect here. For each species you see which Cleaver follows it best, and you can describe a new species further down.'},
+ {p:'bolinopsises',s:'#bJel',see:'#bJel svg',h:'Chains of answers',b:'Each row of combs is a chain from louder to sweeter, like a &lt; b &lt; c. Chains cross where they share a kiwi, which makes the whole thing look like a comb jelly.',t:'Tap one of the chains listed under a jelly.',a:'Only that chain stays bright. Tap it again to see everything.',when:()=>!!one('#bJel .ser button'),ok:()=>!!one('#bJel .ser button[aria-pressed=true]'),go(){one('#bJel .ser button')?.click();},pre(){if(bSel){bSel=null;renderBoli();}this.s=one('#bJel .ser')?'#bJel .ser':'#bJel';}},
+ {p:'bolinopsises',s:'#bKnot',h:'Knots',b:'Sometimes the answers go round in a circle: a &lt; b &lt; c &lt; a. Is that a slip, or is roundness more than one thing? The Guide asks you about it.'},
+ {p:'guide',s:'#gQs',h:'That’s everything',b:'Four short questions are waiting here, and the word list is below them. Then go and dissect some kiwis.'}];
+let tDone=null,tBase='';const PART=7;
+function practice(on){if(on===!!prac)return;
+  if(on){prac={hist,n:myCount,uid,mode,open:cur&&!cur.done?cur.ids:null,i:0,tie:false,un:false};hist=[];myCount=0;setMode('p');drawMine();}
+  else{const o=prac;prac=null;hist=o.uid===uid?o.hist:[];myCount=o.n;if(o.open?.length===2)shown.delete(pkey(...o.open));$('mine').textContent='';setMode(o.mode);drawMine();}
+  $('prac').hidden=!on;document.body.classList.toggle('prac',on);}
+function tourTo(i,quiet){const st=TOUR[i];putBack();
+  if(!st){Object.assign(G,{on:false,at:0,end:true});saveG();practice(false);tourDraw();return;}
+  Object.assign(G,{on:true,at:i});saveG();
+  if(vnow()!==st.p){location.hash='#'+st.p;return;}
+  practice(st.p==='dissect');st.pre?.();tourDraw(!quiet);}
+function tourLeave(){putBack();G.on=false;saveG();practice(false);tourDraw();}
+function tourDraw(focus){const c=$('tour'),st=G.on&&TOUR[G.at],away=st&&vnow()!==st.p;c.hidden=!st;$('ring').hidden=true;$('ring2').hidden=true;document.body.style.paddingBottom='';drawGuide();if(!st)return;
+  const last=G.at===TOUR.length-1,job=st.t&&(!st.when||st.when());tDone=null;
+  c.innerHTML=away?`<div class="hd"><span>The tour is waiting</span><button data-t="x">Leave the tour</button></div><p>You stopped at step ${G.at+1} of ${TOUR.length}. Look around as long as you like.</p><div class="row"><button class="go" data-t="back">Back to the tour</button></div>`
+   :`<div class="hd"><span>${G.at<PART?'Dissecting':'Looking around'}, step ${G.at+1} of ${TOUR.length}</span><button data-t="x">Leave the tour</button></div><div class="pg" role="img" aria-label="Step ${G.at+1} of ${TOUR.length}"><i style="width:${100*(G.at+1)/TOUR.length}%"></i></div>
+   <h2 tabindex="-1">${st.h}</h2><p>${typeof st.b==='function'?st.b():st.b}</p>${job?`<div class="tk" role="status">${st.t}</div>`:''}
+   <div class="row"><button data-t="-1"${G.at?'':' disabled'}>Back</button>${job?'<button data-t="do">Do it for me</button>':''}${st.real?'<button data-t="1">Show me the rest</button><button class="go" data-t="real">Start dissecting</button>':`<button class="${job?'':'go'}" data-t="1">${last?'Finish':job?'Skip':'Next'}</button>`}</div>`;
+  document.body.style.paddingBottom=c.offsetHeight+24+'px';if(away)return;
+  tourCheck();requestAnimationFrame(()=>{tourSee();ringPlace();if(focus)c.querySelector('h2').focus({preventScroll:true});});}
+function tourCheck(){const st=G.on&&TOUR[G.at],c=$('tour'),tk=c.querySelector('.tk');if(!st||!tk||vnow()!==st.p)return;const ok=!!st.ok();if(ok===tDone)return;tDone=ok;
+  tk.className='tk'+(ok?' ok':'');tk.innerHTML=ok?'<b>Done.</b> '+st.a:st.t;c.querySelector('[data-t=do]').hidden=ok;const n=c.querySelector('[data-t="1"]');n.textContent=ok?'Next':'Skip';n.className=ok?'go':'';
+  document.body.style.paddingBottom=c.offsetHeight+24+'px';if(ok&&st.see)setTimeout(()=>tourSee(st.see),80);}
+// scroll so that the ringed part sits between the menu and the card
+function tourSee(s){const st=TOUR[G.at],e=one(s||st.s);if(!e||!e.offsetParent&&!e.getClientRects().length)return;const r=e.getBoundingClientRect(),c=$('tour').getBoundingClientRect(),top=(one('nav').offsetHeight||60)+22,wide=c.width>innerWidth-40,bot=(wide||r.right>c.left?c.top:innerHeight)-14,room=bot-top;
+  if(r.top>=top-4&&r.bottom<=bot)return;const y=r.height<=room?r.top-top-(room-r.height)/2:r.top-top;scrollTo({top:Math.max(0,scrollY+y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+function ringPlace(){const st=G.on&&TOUR[G.at],put=(R,s,t)=>{const e=s&&one(s),r=e?.getBoundingClientRect();if(!r||!r.width||!r.height){R.hidden=true;return;}R.hidden=false;R.firstElementChild.textContent=t;
+    const W=document.documentElement.clientWidth,l=Math.max(3,r.left-8),q=Math.min(W-3,r.right+8);R.style.cssText=`left:${l+scrollX}px;top:${r.top+scrollY-8}px;width:${q-l}px;height:${r.height+16}px`;};
+  if(!st||vnow()!==st.p||!$('gate').hidden){$('ring').hidden=$('ring2').hidden=true;return;}
+  const job=$('tour').querySelector('.tk');put($('ring'),st.s,job&&!tDone?'Try this':'Look here');if(st.see&&(st.see!=='#detail'||tDone)&&(st.see!=='#cOut'||tDone))put($('ring2'),st.see,'Watch this');else $('ring2').hidden=true;}
+setInterval(()=>{if(G.on&&!document.hidden){tourCheck();ringPlace();}},120);addEventListener('resize',ringPlace);
+$('tour').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;
+  if(t==='x')tourLeave();else if(t==='do'){TOUR[G.at].go();tourCheck();}else if(t==='back')tourTo(G.at);
+  else if(t==='real'){Object.assign(G,{on:false,at:PART,end:true});saveG();practice(false);if(mode!=='p')setMode('p');tourDraw();scrollTo({top:one('#prompt').getBoundingClientRect().top+scrollY-80});}
+  else tourTo(G.at+ +t);});
+$('undoD').addEventListener('click',()=>{if(prac)prac.un=true;});$('skip').addEventListener('click',()=>{if(prac&&mode==='p')prac.tie=true;});
+addEventListener('hashchange',()=>{if(location.hash==='#login')return;const st=G.on&&TOUR[G.at];if(st&&vnow()===st.p)tourTo(G.at);else{if(prac)practice(false);putBack();tourDraw();}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;const k=b.dataset.tour;if(k==='no'){G.hide=true;saveG();drawGuide();}else tourTo(k==='on'?G.at:+k);});
+function drawGuide(){const newbie=!G.on&&!G.end&&!G.hide&&!sess.items.length;$('newb').hidden=!newbie;
+  $('tGo').textContent=G.at&&!G.on?'Carry on with the tour':G.end?'Take the tour again':'Take the guided tour';$('tGo').dataset.tour=G.at?'on':'0';$('tOver').hidden=!G.at;
+  $('tInfo').textContent=G.at&&!G.on?`You stopped at step ${G.at+1} of ${TOUR.length}.`:`${TOUR.length} short steps. The first ${PART} teach dissecting on practice shapes. The rest shows you around.`;
+  if(vnow()!=='guide')return;
+  $('gQs').innerHTML=QS.map((q,i)=>{const p=G.q[i],A=q.a[p];return`<div class="panel gq"><p class="gt">${i+1}. ${esc(q.q)}</p><div class="opts" role="group" aria-label="Question ${i+1}">${q.a.map((a,k)=>`<button data-q="${i}" data-a="${k}" aria-pressed="${p===k}">${esc(a[0])}</button>`).join('')}</div>${A?`<div class="rep${p===q.ok?' y':''}" role="status">${esc(A[1])}</div><div class="bar"><a class="lk" href="${q.go[1]}">${q.go[0]}</a><button data-q="${i}">Clear</button></div>`:''}</div>`}).join('');
+  $('gWipe').disabled=!Object.keys(G.q).length&&!G.at&&!G.end;}
+$('gQs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const{q,a}=b.dataset;if(a==null)delete G.q[q];else G.q[q]=+a;saveG();drawGuide();(one(`#gQs [data-q="${q}"][data-a="${a??0}"]`))?.focus({preventScroll:true});});
+let wipeT=0;$('gWipe').addEventListener('click',()=>{const b=$('gWipe');if(!wipeT){b.textContent='Tap again to clear';wipeT=setTimeout(()=>{wipeT=0;b.textContent='Clear guide answers and tour';},4000);return;}
+  clearTimeout(wipeT);wipeT=0;b.textContent='Clear guide answers and tour';if(G.on)tourLeave();G=G0();saveG();tourDraw();});
+if(G.on){G.on=false;saveG();}guideOn=true;drawGuide();
 
 /* ---------- connect ---------- */
 rebuild();preview();
