@@ -124,6 +124,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
 .mr svg{width:64px;height:64px}.mr path{fill:var(--sil)}
 .mr .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
 .mr .acts button{min-height:40px;padding:6px 12px;font-size:15px}
+.mr.d{grid-template-columns:100px minmax(0,1fr) auto}.mr .ps{display:flex;gap:4px}.mr .ps svg{width:48px;height:48px;border-radius:12px;border:2px solid transparent}.mr .ps svg.w{border-color:var(--flesh)}.mr .ps.o svg{width:31px;height:31px}
 .mr.rej{opacity:.7;border-style:dashed}
 .flag{color:var(--loud);font-weight:700}
 .chat{display:grid;gap:10px;margin-top:12px;max-height:520px;overflow:auto;padding:4px}
@@ -131,7 +132,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
 .msg.u{background:var(--ink);color:var(--bg);justify-self:end}
 .msg.a{background:var(--card);border:2px solid var(--line)}
 .prop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:2px solid var(--gold);margin-top:8px}
-@media(max-width:600px){.mr{grid-template-columns:48px minmax(0,1fr)}.mr svg{width:48px;height:48px}.mr .acts{grid-column:1/-1;justify-content:start}}
+@media(max-width:600px){.mr.d{grid-template-columns:100px minmax(0,1fr)}.mr:not(.d){grid-template-columns:48px minmax(0,1fr)}.mr svg{width:48px;height:48px}.mr .acts{grid-column:1/-1;justify-content:start}}
 </style>
 </head>
 <body>
@@ -206,8 +207,12 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   <div class="bar">
     <button class="pri" id="next" disabled>Next</button>
     <button id="skip">Too close to call</button>
+    <button id="undoD" disabled title="Undo your last answer (Z)">Undo</button>
     <span class="muted" id="mine"></span>
   </div>
+  <details id="mineBox"><summary id="mineSum">Your dissections</summary>
+    <p class="muted">Remove any answer you made by mistake. It stops counting straight away.</p>
+    <div class="mod" id="mineL"></div></details>
   <div class="note" id="conn">Connecting to the shared orchard…</div>
 </div></section>
 
@@ -365,7 +370,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   </div>
   <div class="steps">
     <div><h3>Noob</h3><p>Anyone signed in with Google. Dissects, plants kiwis, submits Cleavers and species. Can only ever change their own contributions.</p></div>
-    <div><h3>Trusted</h3><p>Appointed by an Admin. Can also reject a Noob's kiwi, Cleaver, species or whole set of dissections, and undo their own rejections.</p></div>
+    <div><h3>Trusted</h3><p>Appointed by an Admin. Can also reject a Noob's kiwi, Cleaver, species or single dissections or whole set of dissections, and undo their own rejections.</p></div>
     <div><h3>Admin</h3><p>Appointed by the Owner. Can reject or restore anything, appoint Trusted members and mute people.</p></div>
     <div><h3>Owner</h3><p>The site's owner. Everything an Admin can do, plus appointing and removing Admins. The database's own rules enforce every tier.</p></div>
     <div><h3>Member</h3><p>Earned automatically: at least 60 pair dissections, at least 3 circle-vs-loud-shape checks with 80% passed, not answering too fast, not always picking one side. Only Admins can reject a Member's work.</p></div>
@@ -535,8 +540,8 @@ function rebuild(){
   D.cleavers=[];for(const d of raw.cleavers)for(const x of items(d)){const id='c:'+d.owner+':'+str(x.id,40);D.cleavers.push({id,owner:d.owner,name:str(x.name,40)||'Untitled',expr:str(x.expr,200),idea:str(x.idea,600),by:PROF.get(d.owner)||str(x.by,30),ts:+x.ts||0,rej:REJ.has(id)||tierOf(d.owner)==='muted'});}
   D.species=[];for(const d of raw.species)for(const x of items(d)){const id='sp:'+d.owner+':'+str(x.id,40);D.species.push({id,owner:d.owner,name:str(x.name,40),desc:str(x.desc,140),by:PROF.get(d.owner)||str(x.by,30),ts:+x.ts||0,rej:REJ.has(id)||tierOf(d.owner)==='muted'});}
   dedupe(D.kiwis,SEED.map(k=>k.name));dedupe(D.cleavers,FEAT);dedupe(D.species,BIRDS.map(b=>b.name));
-  D.sessions=raw.sessions.filter(d=>d.owner!==uid).map(d=>({owner:d.owner,dev:str(d.dev,10),items:items(d),rej:REJ.has('r:'+d.owner)||tierOf(d.owner)==='muted'}));
-  if(uid)D.sessions.push({owner:uid,dev,items:sess.items,rej:REJ.has('r:'+uid)||tierOf(uid)==='muted'});
+  D.sessions=raw.sessions.filter(d=>d.owner!==uid).map(d=>({owner:d.owner,dev:str(d.dev,10),all:items(d),items:items(d).filter(x=>!REJ.has('d:'+d.owner+':'+x.ts)),rej:REJ.has('r:'+d.owner)||tierOf(d.owner)==='muted'}));
+  if(uid)D.sessions.push({owner:uid,dev,all:sess.items,items:sess.items.filter(x=>!REJ.has('d:'+uid+':'+x.ts)),rej:REJ.has('r:'+uid)||tierOf(uid)==='muted'});
   K=SEED.concat(D.kiwis.filter(k=>!k.rej));KM=new Map(K.map(k=>[k.id,k]));
   for(const k of K)if(!FC.has(k.id))FC.set(k.id,feats(k.pts));
   const pairs=[],odd=[],ties=[],raters=new Set(),tagsBy=new Map(),okSp=new Set(BIRDS.map(b=>b.id).concat(D.species.filter(s=>!s.rej).map(s=>s.id)));let gold=0,goldOk=0;
@@ -566,7 +571,7 @@ function rebuild(){
   cl.sort((a,b)=>(b.agree??-1)-(a.agree??-1));
   // per-dissector quality signals (rejected dissectors included, so moderators can review them)
   const RS=new Map();
-  for(const s of D.sessions){const P=s.items.filter(it=>it.t==='p'&&KM.has(it.a)&&KM.has(it.b));if(!s.items.length)continue;
+  for(const s of D.sessions){const P=s.items.filter(it=>it.t==='p'&&KM.has(it.a)&&KM.has(it.b));if(!s.all.length)continue;
     const g=P.filter(p=>p.g),rts=P.map(p=>+p.rt).filter(isFinite).sort((a,b)=>a-b),left=P.filter(p=>p.w===p.a).length,agr=P.filter(p=>bt.get(p.w)>bt.get(p.w===p.a?p.b:p.a)).length;
     const r={owner:s.owner,dev:s.dev,n:s.items.length,np:P.length,gold:g.length,goldOk:g.filter(p=>p.w==='s00').length,medRt:rts.length?rts[rts.length>>1]:null,left:P.length?left/P.length:null,agree:P.length?agr/P.length:null,rej:s.rej};
     r.flags=[];if(r.gold>=2&&r.goldOk/r.gold<.5)r.flags.push('fails checks');if(r.medRt!=null&&r.np>=5&&r.medRt<300)r.flags.push('too fast');if(r.np>=10&&(r.left>.9||r.left<.1))r.flags.push('one-sided');
@@ -624,9 +629,9 @@ function pickPair(){
   remember(best);return{ids:best,g:false}}
 function pickTriad(){const near=new Set(recent.flat()),all=K.map(k=>k.id),pool=all.filter(x=>!near.has(x)),L=(pool.length>=3?pool:all).slice();
   for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]];}const ids=L.slice(0,3);remember(ids);return{ids}}
-function deal(){
-  const pick=mode==='p'?pickPair():pickTriad();
-  cur={...pick,rot:pick.ids.map(()=>Math.random()*360),sc:pick.ids.map(()=>.8+Math.random()*.32),t0:0,done:false,item:null};
+function deal(re){
+  const pick=re?null:mode==='p'?pickPair():pickTriad();
+  cur=re?{ids:re.ids,g:re.g,rot:re.rot,sc:re.sc,t0:0,done:false,item:null,redo:true}:{...pick,rot:pick.ids.map(()=>Math.random()*360),sc:pick.ids.map(()=>.8+Math.random()*.32),t0:0,done:false,item:null};
   const ar=$('arena');ar.style.setProperty('--n',cur.ids.length);ar.classList.remove('done');
   const keys=mode==='p'?['←','→']:['1','2','3'];
   ar.innerHTML=cur.ids.map((id,i)=>`<div class="tile" role="button" tabindex="0" data-i="${i}" aria-label="Shape ${i+1}"><span class="k">${keys[i]}</span>${svg(KM.get(id).pts,cur.rot[i],cur.sc[i],1.75)}</div>`).join('');
@@ -643,8 +648,9 @@ function choose(i){
     cur.item={t:'p',a,b,w:cur.ids[i],rt,ra:Math.round(cur.rot[0]),rb:Math.round(cur.rot[1]),sa:+cur.sc[0].toFixed(2),sb:+cur.sc[1].toFixed(2),g:cur.g,tags:[],ts};
     drawChips();$('why').hidden=false;}
   else{tiles[i].classList.add('lose');cur.item={t:'o',k:cur.ids,o:cur.ids[i],rt,ts};}
+  if(cur.redo)cur.item.redo=1;hist.push({item:cur.item,q:cur,mode});
   if(myTier()!=='visitor'&&myTier()!=='muted'){if(sess.items.length>=CAP){note('You have reached '+CAP+' dissections — thank you! Further choices are not saved.',true);}else{sess.items.push(cur.item);save();}}
-  myCount++;$('next').disabled=false;$('skip').disabled=true;$('mine').textContent='You have dissected '+myCount+' this visit'+(myTier()==='visitor'||myTier()==='muted'?' (not saved).':'.');
+  myCount++;$('next').disabled=false;$('skip').disabled=true;$('mine').textContent='You have dissected '+myCount+' this visit'+(myTier()==='visitor'||myTier()==='muted'?' (not saved).':'.');drawMine();
   $('next').focus({preventScroll:true});
 }
 function drawChips(){const all=BIRDS.concat(D.species.filter(s=>!s.rej));
@@ -655,17 +661,35 @@ $('arena').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)c
 $('arena').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('.tile');if(t){e.preventDefault();choose(+t.dataset.i);}}});
 $('next').addEventListener('click',()=>{if(cur?.item?.t==='p'&&cur.item.tags.length&&sess.items.includes(cur.item))save();deal();});
 $('skip').addEventListener('click',()=>{if(cur&&!cur.done&&mode==='p'&&!cur.g){const t=myTier();
-    if(t!=='visitor'&&t!=='muted'&&sess.items.length<CAP){sess.items.push({t:'e',a:cur.ids[0],b:cur.ids[1],rt:Math.round(performance.now()-cur.t0),ts:Date.now()});save();}
-    myCount++;$('mine').textContent='Counted as a tie'+(t==='visitor'||t==='muted'?' (not saved).':'.');}
+    const it={t:'e',a:cur.ids[0],b:cur.ids[1],rt:Math.round(performance.now()-cur.t0),ts:Date.now()};if(cur.redo)it.redo=1;hist.push({item:it,q:cur,mode});
+    if(t!=='visitor'&&t!=='muted'&&sess.items.length<CAP){sess.items.push(it);save();}
+    myCount++;drawMine();$('mine').textContent='Counted as a tie'+(t==='visitor'||t==='muted'?' (not saved).':'.');}
   deal();});
+/* ---------- undo and remove your own answers ---------- */
+let hist=[],gone=[],mineN=12;
+function undoLast(){const h=hist.pop();if(!h)return;const i=sess.items.indexOf(h.item);if(i>=0){sess.items.splice(i,1);save();}
+  if(cur&&!cur.done&&cur.ids.length===2&&!cur.redo)shown.delete(pkey(cur.ids[0],cur.ids[1]));
+  myCount=Math.max(0,myCount-1);setMode(h.mode,h.q);$('mine').textContent='Undone. Answer it again, or press Undo to go further back.';drawMine();sched();}
+$('undoD').addEventListener('click',undoLast);
+function ansRow(it,acts,flag){const ids=(it.t==='o'?it.k:[it.a,it.b])||[],nm=x=>esc(KM.get(x)?.name||'a hidden kiwi'),w=it.t==='o'?it.o:it.w,o=it.w===it.a?it.b:it.a;
+  return`<div class="mr d${flag?' rej':''}"><div class="ps${it.t==='o'?' o':''}">${ids.map(x=>KM.has(x)?svg(KM.get(x).pts).replace('<svg',`<svg class="${x===w?'w':''}"`):'').join('')}</div><div><b>${it.t==='e'?nm(it.a)+' ≈ '+nm(it.b):it.t==='o'?nm(it.o)+' is the odd one out':nm(o)+' &lt; '+nm(it.w)}</b><br><span class="muted">${isFinite(it.rt)?(it.rt/1000).toFixed(1)+' s · ':''}${it.ts?esc(new Date(+it.ts).toLocaleString()):''}${it.g?' · check':''}</span>${flag?'<br><span class="flag">'+esc(flag)+'</span>':''}</div><div class="acts">${acts}</div></div>`}
+function drawMine(){$('undoD').disabled=!hist.length;const L=sess.items;$('mineSum').textContent='Your dissections ('+L.length+')';if(!$('mineBox').open)return;
+  const rows=L.map((it,i)=>({it,i})).concat(gone.map((it,i)=>({it,i,off:true}))).sort((a,b)=>(+b.it.ts||0)-(+a.it.ts||0));
+  $('mineL').innerHTML=rows.length?rows.slice(0,mineN).map(r=>ansRow(r.it,r.off?`<button data-back="${r.i}">Put back</button>`:`<button data-rm="${r.i}">Remove</button>`,r.off?'Removed':REJ.has('d:'+uid+':'+r.it.ts)?'Rejected by a moderator':'')).join('')+(rows.length>mineN?'<div><button data-more>Show more</button></div>':''):'<div class="empty">'+(uid?'No saved dissections yet.':'Sign in to save your dissections and see them here.')+'</div>';}
+$('mineBox').addEventListener('toggle',drawMine);
+$('mineL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('more'in b.dataset){mineN+=24;drawMine();return;}
+  if(b.dataset.rm!=null){const[it]=sess.items.splice(+b.dataset.rm,1);if(it){gone.push(it);hist=hist.filter(h=>h.item!==it);if(cur?.item===it)$('why').hidden=true;}}
+  else if(b.dataset.back!=null){if(sess.items.length>=CAP)return;const[it]=gone.splice(+b.dataset.back,1);if(it)sess.items.push(it);}
+  save();drawMine();sched();});
 // the clock restarts whenever the pair comes back into view, so breaks don't count as hesitation
 const freshClock=()=>{if(cur&&!cur.done)cur.t0=performance.now();};
 addEventListener('hashchange',()=>setTimeout(freshClock,0));document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshClock();});
 addEventListener('keydown',e=>{if(!$('gate').hidden)return;if(location.hash&&location.hash!=='#dissect')return;if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.code==='KeyZ'&&!e.altKey&&!e.shiftKey){e.preventDefault();undoLast();return;}
   if(mode==='p'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();choose(e.key==='ArrowLeft'?0:1);}
   else if(mode==='o'&&/^[123]$/.test(e.key))choose(+e.key-1);
   else if(e.key==='Enter'&&cur?.done&&e.target.tagName!=='BUTTON'){$('next').click();}});
-function setMode(m){mode=m;$('mPair').setAttribute('aria-pressed',m==='p');$('mOdd').setAttribute('aria-pressed',m==='o');deal();}
+function setMode(m,re){mode=m;$('mPair').setAttribute('aria-pressed',m==='p');$('mOdd').setAttribute('aria-pressed',m==='o');deal(re);}
 $('mPair').addEventListener('click',()=>setMode('p'));$('mOdd').addEventListener('click',()=>setMode('o'));
 let saving=false,dirty=false;
 async function save(){dirty=true;if(saving||!store||!uid||!sess.loaded)return;saving=true;
@@ -685,7 +709,7 @@ function render(){if(!ST)return;const t=myTier();
   if(!$('gate').hidden)drawGate();
   $('imp').hidden=t!=='owner';
   $('navMod').hidden=!(t==='trusted'||boss(t));
-  renderOrchard();renderLb();renderBirds();renderBoli();renderMod();if(!cur)deal();}
+  renderOrchard();renderLb();renderBirds();renderBoli();renderMod();drawMine();if(!cur)deal();}
 function renderOrchard(){const s=$('sort').value,L=K.slice();
   if(s==='bt')L.sort((a,b)=>(ST.cmap.get(b.id)?ST.bt.get(b.id):-99)-(ST.cmap.get(a.id)?ST.bt.get(a.id):-99));
   else if(s==='n')L.sort((a,b)=>ST.cmap.get(a.id)-ST.cmap.get(b.id));else L.sort((a,b)=>(b.ts||0)-(a.ts||0));
@@ -727,13 +751,13 @@ let lead=1,bSel=null,BJ=[],queue=[],qTot=0;
 const HUE=['#7df0e0','#ffd166','#ff9dbb','#a9bcff','#b8f26b','#ffb27a'];
 function growJellies(){
   // 1. weigh every answer by its delay, compared with that person's own usual time:
-  //    usual speed or quicker counts 1, twice as slow counts 1/2 (never below 1/4); under 0.3 s is a guess (0); over 15 s was a break (1)
+  //    usual speed or quicker counts 1, twice as slow counts 1/2 (never below 1/4); under 0.3 s is a guess (0); over 15 s was a break (1); an answer redone after Undo counts 1
   const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[a.length>>1]},okT=t=>t>=300&&t<=15000,by=new Map(),pool=[];
-  for(const q of ST.pairs)if(!q.g&&okT(+q.rt)){if(!by.has(q.owner))by.set(q.owner,[]);by.get(q.owner).push(+q.rt);pool.push(+q.rt);}
+  for(const q of ST.pairs)if(!q.g&&!q.redo&&okT(+q.rt)){if(!by.has(q.owner))by.set(q.owner,[]);by.get(q.owner).push(+q.rt);pool.push(+q.rt);}
   const usual=o=>{const a=by.get(o);return a&&a.length>=5?med(a):pool.length?med(pool):1700};
-  const wt=q=>{const t=+q.rt;if(!isFinite(t)||t>15000)return 1;return t<300?0:Math.max(.25,Math.min(1,usual(q.owner)/t))};
+  const wt=q=>{const t=+q.rt;if(q.redo||!isFinite(t)||t>15000)return 1;return t<300?0:Math.max(.25,Math.min(1,usual(q.owner)/t))};
   const net=new Map(),cell=q=>{const[x,y]=q.a<q.b?[q.a,q.b]:[q.b,q.a],k=x+'|'+y;if(!net.has(k))net.set(k,{x,y,c:[0,0],w:[0,0],q:0,rt:[]});return net.get(k)};
-  for(const q of ST.pairs){if(q.g)continue;const v=wt(q);if(!v)continue;const o=cell(q),d=q.w===o.y?1:0;o.c[d]++;o.w[d]+=v;if(okT(+q.rt))o.rt.push(+q.rt);}
+  for(const q of ST.pairs){if(q.g)continue;const v=wt(q);if(!v)continue;const o=cell(q),d=q.w===o.y?1:0;o.c[d]++;o.w[d]+=v;if(!q.redo&&okT(+q.rt))o.rt.push(+q.rt);}
   for(const q of ST.ties){if(+q.rt<300)continue;cell(q).q++;}
   const E=[],T=[];for(const o of net.values()){const d=o.c[1]>=o.c[0]?1:0,n=o.c[d]-o.c[1-d],w=o.w[d]-o.w[1-d];
     if(n>=lead&&w>o.q)E.push({l:d?o.x:o.y,s:d?o.y:o.x,n,slow:o.w[d]/o.c[d]<.6,t:o.rt.length?med(o.rt)/1000:null});
@@ -812,16 +836,20 @@ let PN={};
 async function names(ids){if(!usr||!ids.length)return;try{const ps=await usr.profiles(ids);let ch=false;for(const id of ids){const nm=ps[id]?.name||'';if(PN[id]!==nm){PN[id]=nm;ch=true;}}if(ch)renderMod();}catch(e){}}
 const who=(o,alias)=>{const nm=PN[o];return(alias?'“'+alias+'”':'')+(nm?(alias?' · ':'')+nm:alias?'':'Someone')+' · '+TIERNAME[tierOf(o)]};
 function canReject(o){const t=myTier(),to=tierOf(o);if(to==='owner')return false;if(boss(t))return true;if(t==='trusted')return to==='noob'||to==='muted';return false}
+const ansText=it=>{const nm=x=>KM.get(x)?.name||'a hidden kiwi';return it.t==='e'?nm(it.a)+' ≈ '+nm(it.b):it.t==='o'?nm(it.o)+' is the odd one out':nm(it.w===it.a?it.b:it.a)+' < '+nm(it.w)};
+let openAns=null,ansN=15;
+function answersOf(o){const S=D.sessions.find(s=>s.owner===o);if(!S)return'';const L=S.all.slice().sort((a,b)=>(+b.ts||0)-(+a.ts||0));
+  return L.slice(0,ansN).map(it=>{const k='d:'+o+':'+it.ts;return ansRow(it,it.ts?rejBtn(k,o):'',REJ.has(k)?'Rejected':'')}).join('')+(L.length>ansN?'<div><button data-ansmore>Show more</button></div>':'')}
 function rejBtn(key,o){if(REJ.has(key))return undoBtn(key);return canReject(o)?`<button data-rej="${esc(key)}">Reject</button>`:''}
 function undoBtn(key){const r=REJ.get(key);if(!r)return'';return(r.by===uid||boss(myTier()))?`<button data-undo="${esc(key)}">${r.by===uid?'Undo':'Restore'}</button>`:''}
 function renderMod(){const t=myTier();if(t!=='trusted'&&!boss(t)){return;}
   const aliasOf=new Map(PROF);for(const x of[...D.kiwis,...D.cleavers,...D.species])if(x.by&&!aliasOf.has(x.owner))aliasOf.set(x.owner,x.by);
   const R=[...ST.RS.values()].sort((a,b)=>b.flags.length-a.flags.length||b.n-a.n);
-  $('modR').innerHTML=R.length?R.map(r=>{const k='r:'+r.owner;return`<div class="mr${r.rej?' rej':''}"><div style="font:600 22px Fredoka,sans-serif;text-align:center">${r.n}</div><div><b>${esc(who(r.owner,aliasOf.get(r.owner)))}</b><br><span class="muted">${r.np} pairs · checks ${r.gold?r.goldOk+'/'+r.gold:'–'} · median ${r.medRt!=null?(r.medRt/1000).toFixed(2)+' s':'–'} · left ${r.left!=null?Math.round(r.left*100)+'%':'–'} · with crowd ${r.agree!=null?Math.round(r.agree*100)+'%':'–'} · ${esc(r.dev)}</span>${r.flags.length?'<br><span class="flag">'+r.flags.join(', ')+'</span>':''}</div><div class="acts">${r.owner===uid?'<span class="muted">you</span>':rejBtn(k,r.owner)}</div></div>`}).join(''):'<div class="empty">No dissectors yet.</div>';
+  $('modR').innerHTML=R.length?R.map(r=>{const k='r:'+r.owner;return`<div class="mr${r.rej?' rej':''}"><div style="font:600 22px Fredoka,sans-serif;text-align:center">${r.n}</div><div><b>${esc(who(r.owner,aliasOf.get(r.owner)))}</b><br><span class="muted">${r.np} pairs · checks ${r.gold?r.goldOk+'/'+r.gold:'–'} · median ${r.medRt!=null?(r.medRt/1000).toFixed(2)+' s':'–'} · left ${r.left!=null?Math.round(r.left*100)+'%':'–'} · with crowd ${r.agree!=null?Math.round(r.agree*100)+'%':'–'} · ${esc(r.dev)}</span>${r.flags.length?'<br><span class="flag">'+r.flags.join(', ')+'</span>':''}</div><div class="acts">${r.owner===uid?'<span class="muted">you</span>':`<button data-ans="${esc(r.owner)}" aria-expanded="${openAns===r.owner}">${openAns===r.owner?'Hide answers':'Answers'}</button>`+(rejBtn(k,r.owner).replace('>Reject<','>Reject all<'))}</div></div>${openAns===r.owner?answersOf(r.owner):''}`}).join(''):'<div class="empty">No dissectors yet.</div>';
   const C=[...D.kiwis.map(x=>({...x,kind:'Kiwi'})),...D.cleavers.map(x=>({...x,kind:'Cleaver'})),...D.species.map(x=>({...x,kind:'Species'}))].filter(x=>boss(t)||tierOf(x.owner)==='noob').sort((a,b)=>b.ts-a.ts);
   $('modC').innerHTML=C.length?C.map(x=>`<div class="mr${x.rej?' rej':''}">${x.kind==='Kiwi'?svg(x.pts):`<div style="font:600 15px Fredoka,sans-serif;text-align:center">${x.kind}</div>`}<div><b>${esc(x.name)}</b> <span class="muted">${x.kind} · ${esc(who(x.owner,x.by))} · ${esc(new Date(x.ts).toLocaleString())}</span>${x.expr?'<br><code>'+esc(x.expr)+'</code>':''}${x.idea?'<br>'+esc(x.idea):''}${x.desc?'<br>'+esc(x.desc):''}${x.rej?'<br><span class="flag">Rejected'+(REJ.get(x.id).why?': '+esc(REJ.get(x.id).why):'')+'</span>':''}</div><div class="acts">${x.owner===uid&&!boss(t)?'<span class="muted">yours</span>':rejBtn(x.id,x.owner)}</div></div>`).join(''):'<div class="empty">Nothing contributed yet.</div>';
-  const X=[...REJ.entries()];
-  $('modX').innerHTML=X.length?X.map(([k,r])=>{const[kind,o]=k.split(':');const lab=kind==='r'?'All dissections of '+who(o,aliasOf.get(o)):kind==='u'?'Kiwi “'+(D.kiwis.find(x=>x.id===k)?.name||'?')+'”':kind==='c'?'Cleaver “'+(D.cleavers.find(x=>x.id===k)?.name||'?')+'”':'Species “'+(D.species.find(x=>x.id===k)?.name||'?')+'”';
+  const X=[...REJ.entries()].filter(([k])=>!k.startsWith('d:')||D.sessions.some(s=>s.owner===k.split(':')[1]&&s.all.some(x=>String(x.ts)===k.split(':')[2])));
+  $('modX').innerHTML=X.length?X.map(([k,r])=>{const[kind,o]=k.split(':');const lab=kind==='d'?'One dissection by '+who(o,aliasOf.get(o))+': '+ansText(D.sessions.find(s=>s.owner===o).all.find(x=>String(x.ts)===k.split(':')[2])):kind==='r'?'All dissections of '+who(o,aliasOf.get(o)):kind==='u'?'Kiwi “'+(D.kiwis.find(x=>x.id===k)?.name||'?')+'”':kind==='c'?'Cleaver “'+(D.cleavers.find(x=>x.id===k)?.name||'?')+'”':'Species “'+(D.species.find(x=>x.id===k)?.name||'?')+'”';
     return`<div class="mr rej"><div></div><div><b>${esc(lab)}</b><br><span class="muted">by ${esc(who(r.by))}${r.why?' — '+esc(r.why):''}</span></div><div class="acts">${undoBtn(k)}</div></div>`}).join(''):'<div class="empty">Nothing rejected.</div>';
   $('people').hidden=!boss(t);$('aiBox').hidden=!boss(t)||!sampleFn;
   if(boss(t)){const P=new Set([...PROF.keys(),...ST.RS.keys(),...C.map(x=>x.owner),...roles.trusted,...roles.admins]);P.delete(uid);
@@ -845,6 +873,7 @@ async function setRevoked(o,on){if(!rolesLive)throw{code:'not_ready',message:'St
   await store.doc('roles/main').set({trusted:roles.trusted.filter(x=>x!==o||on),admins:ad,muted:roles.muted.filter(x=>x!==o)});}
 let pendingRej=null;
 document.querySelector('[data-view=moderate]').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ans){openAns=openAns===b.dataset.ans?null:b.dataset.ans;ansN=15;renderMod();return;}if('ansmore'in b.dataset){ansN+=30;renderMod();return;}
   try{if(b.dataset.rej){const k=b.dataset.rej;if(pendingRej!==k){pendingRej=k;b.textContent='Confirm reject';return;}pendingRej=null;b.disabled=true;await reject(k,'');}
     else if(b.dataset.undo){b.disabled=true;await undo(b.dataset.undo);}
     else if(b.dataset.pro){b.disabled=true;await setRole(b.dataset.pro,'trusted');}
@@ -1042,7 +1071,7 @@ const sched=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(rebuild,120)}})(
   firebase.auth().onAuthStateChanged(u=>{const g=!!u&&u.providerData.some(p=>p.providerId==='google.com');
     uid=g?u.uid:null;me=g?{name:u.displayName||'',avatarUrl:u.photoURL||''}:null;isOwn=!!uid&&uid===OWNER;canWrite=!!uid;
     myAlias=uid&&PROF.has(uid)?PROF.get(uid):'';myConsent=false;$('gAlias').value='';
-    sess.items=[];sess.loaded=false;if(uid&&live.sessions){sess.items=items(raw.sessions.find(d=>d.owner===uid)).slice(-CAP);sess.loaded=true;}
+    hist=[];gone=[];sess.items=[];sess.loaded=false;if(uid&&live.sessions){sess.items=items(raw.sessions.find(d=>d.owner===uid)).slice(-CAP);sess.loaded=true;}
     store.collection('profiles').doc(uid||'none').get().then(d=>{if(uid&&d.exists&&d.data()?.consent===true){myConsent=true;render();}}).catch(()=>{});
     clearTimeout(tm);ready=true;note('');render();});
 })();
