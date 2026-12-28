@@ -53,6 +53,21 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .seg button{border:0;border-radius:0;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .why{margin-top:14px;padding:16px;border-radius:20px;background:var(--card);border:2px dashed var(--loud)}
+.sea{background:#0c2a33;color:#e9f7f5;border-radius:28px;padding:clamp(14px,2vw,24px);display:grid;gap:12px;align-content:start}
+.sea .muted{color:#a9c9ca}
+.seas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:18px;align-items:start}
+.sea .scroll{overflow-x:auto}.sea svg{display:block;margin:0 auto;height:auto}
+.sea svg text{font:700 14px "Nunito Sans",sans-serif;fill:#e9f7f5;text-anchor:middle;paint-order:stroke;stroke:#0c2a33;stroke-width:7px;stroke-linejoin:round}
+.sea .nd{cursor:pointer}.sea .nd circle{fill:#17434e;stroke:#e9f7f5;stroke-width:1.5}.sea .nd path{fill:#f3f6e4}
+.sea .nd:focus-visible{outline:none}.sea .nd:focus-visible circle{stroke:var(--gold);stroke-width:5}
+.sea .cr{fill:none}.sea .cb{stroke-width:11;stroke-dasharray:2.5 6;opacity:.75}.sea .cl{stroke-width:2.5}
+.sea .pick .off{opacity:.13}
+.ser{display:grid;gap:6px}
+.ser button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid #2b5964;border-radius:14px;background:transparent;color:#e9f7f5;font-weight:400;padding:8px 12px;line-height:1.35;overflow-wrap:anywhere}
+.ser button[aria-pressed=true]{border-color:var(--gold);background:#17434e}
+.ser i{flex:none;width:14px;height:14px;border-radius:50%}
+.sea .go{background:var(--gold);border-color:var(--gold);color:#16140d}
+@media (prefers-reduced-motion:no-preference){.sea .pick .cb:not(.off){animation:comb 1s linear infinite}@keyframes comb{to{stroke-dashoffset:-17}}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{border-color:var(--line);font-weight:700;min-height:40px}
 .chips button[aria-pressed=true]{background:var(--loud);border-color:var(--loud);color:#fff}
@@ -171,7 +186,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   </div>
 </div></header>
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#dissect">Dissect</a><a href="#orchard">Orchard</a><a href="#cleavers">Cleavers</a><a href="#birds">Birds</a><a href="#moderate" id="navMod" hidden>Moderate</a><a href="#method">Method</a>
+  <a href="#dissect">Dissect</a><a href="#orchard">Orchard</a><a href="#cleavers">Cleavers</a><a href="#birds">Birds</a><a href="#bolinopsises">Bolinopsises</a><a href="#moderate" id="navMod" hidden>Moderate</a><a href="#method">Method</a>
 </div></nav>
 
 <main>
@@ -291,6 +306,18 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   </div>
 </div></section>
 
+<section data-view="bolinopsises" class="band"><div class="wrap">
+  <h2>Bolinopsises</h2>
+  <p>Bolinopsis is a comb jelly: rows of shimmering combs that meet on one body. Here each row is a series of kiwis from louder to sweeter, like <b>a &lt; b &lt; c &lt; d</b>, and the rows cross wherever they share a kiwi. Everything is built from the crowd’s answers and regrows as new ones arrive.</p>
+  <div class="bar"><span id="bLab">Count a link when one side leads by</span>
+    <div class="seg" role="group" aria-labelledby="bLab"><button data-lead="1" aria-pressed="true">1+ answers</button><button data-lead="2" aria-pressed="false">2+</button><button data-lead="3" aria-pressed="false">3+</button></div></div>
+  <p class="muted" id="bSum"></p>
+  <div class="seas" id="bJel"></div>
+  <div class="panel" style="margin-top:22px"><h3>Knots</h3>
+    <p>A knot is a loop, such as a &lt; b &lt; c &lt; a. No single circle-ness score can produce one, so knots that survive many answers would mean circle-ness has more than one dimension. With few answers, most knots are just slips.</p>
+    <div class="ser" id="bKnot" style="margin-top:10px"></div></div>
+</div></section>
+
 <section data-view="moderate" class="band"><div class="wrap">
   <h2>Moderation</h2>
   <p id="modIntro">Trusted members can reject contributions from Noobs. Admins can reject or restore anything and choose who is Trusted. A rejection hides the item from every view and calculation; nothing is deleted, so it can always be undone.</p>
@@ -304,7 +331,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
     <div class="bar"><button class="pri" id="aiAsk">Ask</button><button id="aiStop" hidden>Stop</button><button id="aiClear">New conversation</button><span id="aiMsg" class="muted"></span></div>
   </div>
   <h3 style="margin-top:26px">Dissectors</h3>
-  <p class="muted">Flags: fails the circle-vs-starfish check, answers faster than 0.3 s, or almost always picks the same side.</p>
+  <p class="muted">Flags: fails the circle-vs-loud-shape check, answers faster than 0.3 s, or almost always picks the same side.</p>
   <div class="mod" id="modR"></div>
   <h3 style="margin-top:26px">Kiwis, Cleavers and species from Noobs</h3>
   <div class="mod" id="modC"></div>
@@ -321,10 +348,10 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   <h2>How the measurement works</h2>
   <div class="steps">
     <div><h3>1 · Kiwis</h3><p>Every outline is resampled to 96 points spaced evenly along its length, centred, and scaled to the area of a unit circle, so Cleavers can't cheat on size or resolution.</p></div>
-    <div><h3>2 · Dissections</h3><p>Pairwise choices, shown in solid silhouette at a random turn and size. Reaction time is logged as a sign of instinct. About one pair in eight is a check (a circle against a starfish).</p></div>
+    <div><h3>2 · Dissections</h3><p>Pairwise choices, shown in solid silhouette at a random turn and size. Reaction time is logged as a sign of instinct. About one pair in thirteen is a check: a true circle against an obviously loud shape. You never get the same ordinary pair twice.</p></div>
     <div><h3>3 · Sweetness</h3><p>A Bradley–Terry model turns all choices into one sweetness score per kiwi. A small pull toward the middle keeps rarely seen kiwis from jumping to extremes.</p></div>
     <div><h3>4 · Cleavers</h3><p>Ranked by pairwise agreement with raw choices, plus Kendall's τ against the sweetness scale. Both depend only on order.</p></div>
-    <div><h3>5 · Next pairs</h3><p>Pairs are chosen where the top Cleavers disagree, where the crowd is still unsure, and where few people have looked, so each click settles something.</p></div>
+    <div><h3>5 · Next pairs</h3><p>Half the pairs are drawn at random, which keeps the leaderboard fair. The other half lean toward pairs where the top Cleavers disagree, the crowd is unsure, or few people have looked.</p></div>
     <div><h3>6 · Is it one axis?</h3><p>Odd-one-out trials and bird tags gather evidence on whether circle-ness is a single dimension or several.</p></div>
     <div><h3>7 · Anna Karenina</h3><p>If sweetness works like Diamond’s domestication, a kiwi must pass every test, so the weakest-link Cleaver should beat the average, and loud kiwis should be scattered while sweet ones cluster. The Birds page tracks both.</p></div>
   </div>
@@ -333,7 +360,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
     <div><h3>Trusted</h3><p>Appointed by an Admin. Can also reject a Noob's kiwi, Cleaver, species or whole set of dissections, and undo their own rejections.</p></div>
     <div><h3>Admin</h3><p>Appointed by the Owner. Can reject or restore anything, appoint Trusted members and mute people.</p></div>
     <div><h3>Owner</h3><p>The site's owner. Everything an Admin can do, plus appointing and removing Admins. The database's own rules enforce every tier.</p></div>
-    <div><h3>Member</h3><p>Earned automatically: at least 60 pair dissections, at least 3 circle-vs-starfish checks with 80% passed, not answering too fast, not always picking one side. Only Admins can reject a Member's work.</p></div>
+    <div><h3>Member</h3><p>Earned automatically: at least 60 pair dissections, at least 3 circle-vs-loud-shape checks with 80% passed, not answering too fast, not always picking one side. Only Admins can reject a Member's work.</p></div>
     <div><h3>Muted</h3><p>Set by an Admin. Everything the person added is hidden and nothing new is saved, until an Admin unmutes them.</p></div>
   </div>
   <div class="panel" style="margin-top:22px">
@@ -482,7 +509,7 @@ let myCount=0;
 
 function tierOf(o){if(!o)return'noob';if(OWNER&&o===OWNER)return'owner';if(roles.admins.includes(o))return'admin';
   if(roles.muted.includes(o))return'muted';if(roles.trusted.includes(o))return'trusted';if(MEMBER.has(o))return'member';return'noob'}
-// Member is earned: enough pair dissections, passes the circle-vs-starfish checks, no warning signs
+// Member is earned: enough pair dissections, passes the circle-vs-loud-shape checks, no warning signs
 function members(){MEMBER=new Set();for(const d of raw.sessions){const P=items(d).filter(it=>it.t==='p');if(P.length<MEM.pairs)continue;const g=P.filter(p=>p.g),ok=g.filter(p=>p.w==='s00').length;
   if(g.length<MEM.checks||ok/g.length<MEM.pass)continue;const rts=P.map(p=>+p.rt).filter(isFinite).sort((a,b)=>a-b),left=P.filter(p=>p.w===p.a).length/P.length;
   if(rts.length&&rts[rts.length>>1]<300)continue;if(left>.9||left<.1)continue;MEMBER.add(d.owner);}}
@@ -568,15 +595,26 @@ const fail=e=>e?.message&&e.code==='not_ready'?e.message:'Could not save ('+(e?.
 
 /* ---------- dissection ---------- */
 let mode='p',cur=null;
+// Pair picking. Rules: never repeat a pair you've already had, don't bring a shape back within 3 turns,
+// half the pairs are purely random, half lean (gently) toward pairs the crowd or the Cleavers are unsure about.
+const pkey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+let shown=new Set(),recent=[],sinceCheck=0;
+const CHECKS=['s13','s14','s07','s04','s12'];
+function remember(ids){recent.push(ids);if(recent.length>3)recent.shift();if(ids.length===2)shown.add(pkey(ids[0],ids[1]));}
 function pickPair(){
-  if(Math.random()<.12){const g=Math.random()<.5?GOLD:[GOLD[1],GOLD[0]];return{ids:g,g:true};}
-  const top=ST.cl.slice(0,3),ids=K.map(k=>k.id);let best=null,bs=-1;
-  for(let t=0;t<60;t++){const a=ids[Math.random()*ids.length|0];let b=a;while(b===a)b=ids[Math.random()*ids.length|0];
-    const sg=top.map(c=>Math.sign(ST.score(c,a)-ST.score(c,b))),dis=sg.some(s=>s!==sg[0])?1.5:0;
-    const s=dis+1/(1+Math.abs(ST.bt.get(a)-ST.bt.get(b)))+2/(2+ST.cmap.get(a)+ST.cmap.get(b))+Math.random()*.6;
-    if(s>bs){bs=s;best=[a,b];}}
-  return{ids:best,g:false}}
-function pickTriad(){const ids=K.map(k=>k.id).sort(()=>Math.random()-.5);return{ids:ids.slice(0,3)}}
+  while(queue.length){const q=queue.shift();if(!KM.has(q[0])||!KM.has(q[1]))continue;const ids=Math.random()<.5?q:[q[1],q[0]];remember(ids);return{ids,g:false,link:qTot-queue.length};}
+  if(++sinceCheck>4&&Math.random()<.12){sinceCheck=0;const l=CHECKS[Math.random()*CHECKS.length|0],g=Math.random()<.5?['s00',l]:[l,'s00'];remember(g);return{ids:g,g:true};}
+  const ids=K.map(k=>k.id),had=new Set(shown);for(const it of sess.items)if(it.t==='p')had.add(pkey(it.a,it.b));
+  const one=()=>{const near=new Set(recent.flat());for(let t=0;t<400;t++){const a=ids[Math.random()*ids.length|0],b=ids[Math.random()*ids.length|0];
+      if(a===b)continue;if(t<300&&had.has(pkey(a,b)))continue;if(t<200&&(near.has(a)||near.has(b)))continue;return[a,b];}
+    return ids.slice(0,2)};
+  let best=one();
+  if(Math.random()<.5){const top=ST.cl.slice(0,3),val=([a,b])=>{const sg=top.map(c=>Math.sign(ST.score(c,a)-ST.score(c,b)));
+      return(sg.some(x=>x!==sg[0])?1:0)+1/(1+Math.abs(ST.bt.get(a)-ST.bt.get(b)))+2/(2+ST.cmap.get(a)+ST.cmap.get(b))};
+    for(let t=0,bs=val(best);t<4;t++){const q=one(),v=val(q);if(v>bs){bs=v;best=q;}}}
+  remember(best);return{ids:best,g:false}}
+function pickTriad(){const near=new Set(recent.flat()),all=K.map(k=>k.id),pool=all.filter(x=>!near.has(x)),L=(pool.length>=3?pool:all).slice();
+  for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]];}const ids=L.slice(0,3);remember(ids);return{ids}}
 function deal(){
   const pick=mode==='p'?pickPair():pickTriad();
   cur={...pick,rot:pick.ids.map(()=>Math.random()*360),sc:pick.ids.map(()=>.8+Math.random()*.32),t0:0,done:false,item:null};
@@ -586,6 +624,7 @@ function deal(){
   $('why').hidden=true;$('next').disabled=true;$('skip').disabled=false;
   $('prompt').textContent=mode==='p'?'Which one is sweeter?':'Which one is the odd one out?';
   $('hint').textContent=mode==='p'?'Go with your first feeling. Tap the rounder one, or press ← / →. Shapes are turned and resized at random on purpose.':'Two of these belong together. Tap the one that doesn\'t, or press 1, 2 or 3. Any reason counts.';
+  if(cur.link)$('hint').innerHTML='Missing link '+cur.link+' of '+qTot+'. Tap the rounder one. <a href="#bolinopsises">Back to the Bolinopsises</a>';
   requestAnimationFrame(()=>{cur.t0=performance.now();});
 }
 function choose(i){
@@ -631,7 +670,7 @@ function render(){if(!ST)return;const t=myTier();
   if(!$('gate').hidden)drawGate();
   $('imp').hidden=t!=='owner';
   $('navMod').hidden=!(t==='trusted'||boss(t));
-  renderOrchard();renderLb();renderBirds();renderMod();if(!cur)deal();}
+  renderOrchard();renderLb();renderBirds();renderBoli();renderMod();if(!cur)deal();}
 function renderOrchard(){const s=$('sort').value,L=K.slice();
   if(s==='bt')L.sort((a,b)=>(ST.cmap.get(b.id)?ST.bt.get(b.id):-99)-(ST.cmap.get(a.id)?ST.bt.get(a.id):-99));
   else if(s==='n')L.sort((a,b)=>ST.cmap.get(a.id)-ST.cmap.get(b.id));else L.sort((a,b)=>(b.ts||0)-(a.ts||0));
@@ -650,7 +689,7 @@ function renderLb(){const n=ST.pairs.length;
   $('lbH').textContent=n?(ST.cl[0].builtin?ST.cl[0].name:'“'+ST.cl[0].name+'”')+' leads with '+Math.round(ST.cl[0].agree*100)+'% agreement':'Cleaver leaderboard';
   if(!n){$('lb').innerHTML='<div class="empty">No dissections yet. The ranking fills in as soon as people start choosing.</div>';$('contested').innerHTML='';}
   else{$('lb').innerHTML=ST.cl.map((c,i)=>{const a=c.agree;return`<div class="row${i===0?' top':''}"><div class="nm"><b>${esc(c.name)}</b><small>${c.builtin?esc(FDESC[c.name]):esc(c.expr)+(c.by?' · '+esc(c.by):'')}${c.tau!=null?' · τ '+c.tau.toFixed(2):''}</small></div><div class="track"><i style="width:${Math.max(0,(a-.5)*200).toFixed(1)}%"></i></div><div class="v">${(a*100).toFixed(1)}%</div></div>`}).join('')+
-    `<p class="muted">Based on ${n} pair dissections. Bars start at 50% (chance). Circle-vs-starfish checks passed: ${ST.gold?Math.round(ST.goldOk/ST.gold*100)+'% of '+ST.gold:'none yet'}.</p>`;
+    `<p class="muted">Based on ${n} pair dissections. Bars start at 50% (chance). Circle-vs-loud-shape checks passed: ${ST.gold?Math.round(ST.goldOk/ST.gold*100)+'% of '+ST.gold:'none yet'}.</p>`;
     const bad=contested(8);
     $('contested').innerHTML=bad.length?'<div class="pairs">'+bad.map(o=>{const sw=o.nx>o.ny?o.x:o.y,ld=sw===o.x?o.y:o.x;return`<div class="pair"><div class="sv">${svg(KM.get(sw).pts)}${svg(KM.get(ld).pts)}</div>Crowd: <b>${esc(KM.get(sw).name)}</b> sweeter ${Math.max(o.nx,o.ny)}–${Math.min(o.nx,o.ny)}. The Cleaver says the opposite.</div>`}).join('')+'</div>':'<div class="empty">The leading Cleaver agrees with every crowd majority so far.</div>';}
   const ideas=D.cleavers.filter(c=>!c.rej&&!ST.cl.some(x=>x.id===c.id));
@@ -668,6 +707,67 @@ function renderKaren(){const K2=ST.kar;
    </div>
    ${wa!=null?`<p style="margin-top:12px">Weakest link (<b>karenina</b>) agrees with the crowd ${(wa*100).toFixed(1)}% of the time; the all-round <b>average</b> ${(aa*100).toFixed(1)}%. ${wa>aa?'The principle is winning: one flaw seems to be enough to make a kiwi loud.':wa<aa?'The average is winning: people seem to forgive a flaw when the rest is round.':'A tie so far.'}</p>`:''}
    <p class="muted">Based on ${ST.pairs.length} dissections. With little data these numbers can swing.</p>`}
+/* ---------- Bolinopsises: crossing series (a<b<c<d, a<e<c, ...) grown from the crowd's pair answers ---------- */
+let lead=1,bSel=null,BJ=[],queue=[],qTot=0;
+const HUE=['#7df0e0','#ffd166','#ff9dbb','#a9bcff','#b8f26b','#ffb27a'];
+function growJellies(){
+  // 1. net answers per pair (attention checks left out); an edge goes louder -> sweeter
+  const net=new Map();for(const q of ST.pairs){if(q.g)continue;const[x,y]=q.a<q.b?[q.a,q.b]:[q.b,q.a],k=x+'|'+y,o=net.get(k)||{x,y,n:0,t:0};o.t++;o.n+=q.w===y?1:-1;net.set(k,o);}
+  const E=[];for(const o of net.values())if(Math.abs(o.n)>=lead)E.push(o.n>0?{l:o.x,s:o.y,n:o.n}:{l:o.y,s:o.x,n:-o.n});
+  const adj=es=>{const m=new Map();for(const e of es){if(!m.has(e.l))m.set(e.l,[]);m.get(e.l).push(e);}return m};
+  const path=(m,a,b,skip)=>{const from=new Map([[a,null]]),Q=[a];while(Q.length){const u=Q.shift();for(const e of m.get(u)||[]){if(e===skip||from.has(e.s))continue;from.set(e.s,u);if(e.s===b){const r=[b];let c=u;while(c!=null){r.push(c);c=from.get(c);}return r.reverse();}Q.push(e.s);}}return null};
+  // 2. an edge that can be walked back round is part of a loop; loops are cut where they disagree with overall sweetness
+  const A=adj(E),knots=new Map(),keep=[];
+  for(const e of E){const back=path(A,e.s,e.l);if(!back){keep.push(e);continue;}
+    const c=back.slice(),i=c.indexOf(c.slice().sort()[0]),cyc=c.slice(i).concat(c.slice(0,i));knots.set(cyc.join('|'),cyc);if(ST.bt.get(e.s)>ST.bt.get(e.l))keep.push(e);}
+  // 3. drop links already implied by a longer route
+  let R=keep.slice();for(const e of keep)if(path(adj(R),e.l,e.s,e))R=R.filter(x=>x!==e);
+  // 4. peel off jellies: the longest series is the spine, then series that cross it
+  const G=adj(R),J=[];let left=new Set(R);
+  const longest=()=>{const out=new Map(),inn=new Map(),M=adj(left),W=new Map();for(const e of left){if(!W.has(e.s))W.set(e.s,[]);W.get(e.s).push(e);}
+    const go=(u,m,mm,f)=>{if(mm.has(u))return mm.get(u);let b=[u];for(const e of m.get(u)||[]){const r=go(e[f],m,mm,f);if(r.length+1>b.length)b=[u,...r];}mm.set(u,b);return b};
+    return u=>go(u,W,inn,'l').slice(1).reverse().concat(go(u,M,out,'s'))};
+  const take=c=>{for(const e of left)for(let i=1;i<c.length;i++)if(e.l===c[i-1]&&e.s===c[i])left.delete(e);};
+  while(left.size&&J.length<12){let L=longest(),sp=[];for(const e of left){const c=L(e.l);if(c.length>sp.length)sp=c;}if(sp.length<3)break;const z=(sp.length-7)>>1;if(z>=0)sp=sp.slice(z,z+7);
+    const ser=[sp],nd=new Set(sp);take(sp);
+    while(ser.length<6){L=longest();let b=null,bs=0;for(const u of nd){let c=L(u);if(c.length>6){const z=Math.max(0,Math.min(c.length-6,c.indexOf(u)-3));c=c.slice(z,z+6);}const sh=c.filter(x=>nd.has(x)).length;if(c.length<2||(c.length===2&&sh<2)||nd.size+c.length-sh>16)continue;const v=c.length+sh*2;if(v>bs){bs=v;b=c;}}
+      if(!b)break;ser.push(b);b.forEach(x=>nd.add(x));take(b);}
+    J.push({ser,nodes:[...nd]});}
+  // 5. missing links: pairs inside a jelly that no series puts in order
+  const seen=new Set(sess.items.filter(i=>i.t==='p').map(i=>pkey(i.a,i.b)));
+  for(const j of J){j.miss=[];for(let a=0;a<j.nodes.length;a++)for(let b=a+1;b<j.nodes.length;b++){const x=j.nodes[a],y=j.nodes[b];if(!path(G,x,y)&&!path(G,y,x))j.miss.push([x,y]);}
+    j.todo=j.miss.filter(m=>!seen.has(pkey(...m))).sort((m,n)=>Math.abs(ST.bt.get(m[0])-ST.bt.get(m[1]))-Math.abs(ST.bt.get(n[0])-ST.bt.get(n[1])));}
+  return{E,R,J,knots:[...knots.values()].sort((a,b)=>a.length-b.length)}}
+function drawJelly(j,ji){
+  const lv=new Map(),prev=new Map();for(const c of j.ser)for(let i=1;i<c.length;i++){if(!prev.has(c[i]))prev.set(c[i],[]);prev.get(c[i]).push(c[i-1]);}
+  const lev=u=>{if(!lv.has(u))lv.set(u,Math.max(-1,...(prev.get(u)||[]).map(lev))+1);return lv.get(u)};j.nodes.forEach(lev);
+  const n=j.ser.length,home=new Map();j.ser.forEach((c,i)=>c.forEach(u=>{if(!home.has(u))home.set(u,i)}));
+  const used=[...new Set(home.values())],order=[];used.forEach((l,i)=>i%2?order.push(l):order.unshift(l));
+  const X=118,Y=104,H=Math.max(...lv.values())+1,w=Math.max(order.length,3)*X,h=H*Y+30,off=(w-order.length*X)/2;
+  const pos=u=>[off+order.indexOf(home.get(u))*X+X/2,(H-1-lv.get(u))*Y+48];
+  const on=i=>!bSel||bSel.j!==ji?true:bSel.n?j.ser[i].includes(bSel.n):bSel.s===i,cls=i=>on(i)?'':' off';
+  const nodeOn=u=>j.ser.some((c,i)=>on(i)&&c.includes(u));
+  const lines=j.ser.map((c,i)=>{const d=c.slice(1).map((v,k)=>{const[a,b]=pos(c[k]),[x,y]=pos(v),m=(b+y)/2;return`M${a} ${b}C${a} ${m} ${x} ${m} ${x} ${y}`}).join('');
+    return`<path class="cr cb${cls(i)}" d="${d}" stroke="${HUE[i]}"/><path class="cr cl${cls(i)}" d="${d}" stroke="${HUE[i]}"/>`}).join('');
+  const short=t=>t.length>14?t.slice(0,13)+'…':t;
+  return`<svg class="${bSel&&bSel.j===ji?'pick':''}" viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w}px;min-width:${Math.min(w,Math.max(300,Math.round(w*.68)))}px" role="group" aria-label="Bolinopsis ${ji+1}, sweetest at the top">
+   <path d="M${w/2} 2C${w*1.02} 2 ${w*1.04} ${h*.55} ${w*.86} ${h*.9}Q${w*.72} ${h*1.04} ${w*.6} ${h*.95}Q${w/2} ${h*.88} ${w*.4} ${h*.95}Q${w*.28} ${h*1.04} ${w*.14} ${h*.9}C${-w*.04} ${h*.55} ${-w*.02} 2 ${w/2} 2Z" fill="#bfeef0" opacity=".1"/>${lines}
+   ${j.nodes.map(u=>{const[x,y]=pos(u),k=KM.get(u);return`<g class="nd${nodeOn(u)?'':' off'}" data-n="${esc(u)}" role="button" tabindex="0" aria-label="${esc(k.name)}"><title>${esc(k.name)}</title><circle cx="${x}" cy="${y}" r="29"/><path transform="translate(${x} ${y}) scale(12.5)" d="${path(k.pts)}"/><text x="${x}" y="${y+45}">${esc(short(k.name))}</text></g>`}).join('')}</svg>`}
+function renderBoli(){if(!ST||!document.querySelector('[data-view=bolinopsises]').classList.contains('on'))return;
+  const g=growJellies();BJ=g.J;const nm=u=>esc(KM.get(u).name),one=g.R.length;
+  $('bSum').textContent=g.E.length+' pairs have a leader at this setting. They grow '+BJ.length+' Bolinopsis'+(BJ.length===1?'':'es')+' with '+BJ.reduce((a,j)=>a+j.ser.length,0)+' series, and '+(g.knots.length||'no')+' knot'+(g.knots.length===1?'':'s')+'.'+(lead===1&&g.E.length?' Many links still rest on a single answer, so expect them to move.':'');
+  $('bJel').innerHTML=BJ.length?BJ.map((j,i)=>`<article class="sea" data-j="${i}"><div><h3>Bolinopsis ${i+1}</h3><span class="muted">${j.nodes.length} kiwis, ${j.ser.length} series. Sweetest at the top.</span></div>
+    <div class="scroll">${drawJelly(j,i)}</div>
+    <div class="ser">${j.ser.map((c,k)=>`<button data-s="${k}" aria-pressed="${!!bSel&&bSel.j===i&&bSel.s===k}"><i style="background:${HUE[k]}"></i><span>${c.map(nm).join(' &lt; ')}</span></button>`).join('')}</div>
+    ${j.miss.length?`<div><button class="go" data-go ${j.todo.length?'':'disabled'}>${j.todo.length?'Judge '+Math.min(5,j.todo.length)+' missing link'+(Math.min(5,j.todo.length)===1?'':'s'):'You’ve judged every missing link'}</button> <span class="muted">${j.miss.length} pairs here have no order yet.</span></div>`:'<span class="muted">Every pair here is in order.</span>'}</article>`).join(''):'<div class="empty">Not enough answers for a series at this setting. Try 1+, or dissect some kiwis first.</div>';
+  $('bKnot').innerHTML=g.knots.slice(0,8).map(c=>`<span>${c.concat(c[0]).map(nm).join(' &lt; ')}</span>`).join('')||'<span class="muted">No knots at this setting.</span>';}
+{const V=document.querySelector('[data-view=bolinopsises]');
+ const tap=(t)=>{const l=t.closest('[data-lead]');if(l){lead=+l.dataset.lead;bSel=null;V.querySelectorAll('[data-lead]').forEach(b=>b.setAttribute('aria-pressed',b===l));renderBoli();return;}
+  const a=t.closest('[data-j]');if(!a)return;const j=+a.dataset.j,n=t.closest('.nd'),b=t.closest('[data-s]');
+  if(t.closest('[data-go]')){queue=BJ[j].todo.slice(0,5);qTot=queue.length;location.hash='#dissect';setMode('p');return;}
+  const nx=n?{j,n:n.dataset.n}:b?{j,s:+b.dataset.s}:null;if(!nx)return;bSel=bSel&&bSel.j===nx.j&&bSel.n===nx.n&&bSel.s===nx.s?null:nx;
+  const sx=a.querySelector('.scroll').scrollLeft;renderBoli();const q=V.querySelector(`[data-j="${j}"]`);if(q){q.querySelector('.scroll').scrollLeft=sx;(n?[...q.querySelectorAll('.nd')].find(e=>e.dataset.n===nx.n):q.querySelector(`[data-s="${nx.s}"]`))?.focus({preventScroll:true});}};
+ V.addEventListener('click',e=>tap(e.target));V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.nd')){e.preventDefault();tap(e.target);}});}
 function renderBirds(){renderKaren();const all=BIRDS.concat(D.species.filter(s=>!s.rej));
   $('species').innerHTML=all.map(b=>{const{tot,rate,best}=birdStats(b),ex=rate.filter(r=>r[1]>0).sort((a,c)=>c[1]-a[1]).slice(0,5);
     return`<div class="panel"><h3><i>${esc(b.name)}</i></h3><p>${esc(b.desc)}</p><p class="muted">${tot?tot+' sightings':'No sightings yet'}${b.by?' · described by '+esc(b.by):''}</p>${ex.length?'<div class="mini">'+ex.map(r=>svg(KM.get(r[0]).pts)).join('')+'</div>':''}${best?`<p>Best tracked by <b>${esc(best.c.name)}</b> (ρ = ${best.r.toFixed(2)} over ${rate.length} kiwis)</p>`:''}</div>`}).join('')}
@@ -731,7 +831,7 @@ function aiTools(){const A=aliasMap(),back=new Map([...A].map(([o,a])=>[a,o]));
   const keyOut=k=>{const p=k.split(':');return p.length>1&&A.has(p[1])?p[0]+':'+A.get(p[1])+(p[2]?':'+p[2]:''):k};
   const keyIn=k=>{const p=String(k).split(':');return p.length>1&&back.has(p[1])?p[0]+':'+back.get(p[1])+(p[2]?':'+p[2]:''):String(k)};
   return[
-  {name:'overview',description:'Counts, circle-vs-starfish check pass rate, the Cleaver leaderboard (agreement with crowd choices, Kendall tau against crowd sweetness) and bird-species sightings with the Cleaver that best tracks each.',
+  {name:'overview',description:'Counts, circle-vs-loud-shape check pass rate, the Cleaver leaderboard (agreement with crowd choices, Kendall tau against crowd sweetness) and bird-species sightings with the Cleaver that best tracks each.',
    execute:()=>({kiwis:K.length,pairDissections:ST.pairs.length,oddOneOut:ST.odd.length,dissectors:ST.raters.size,goldChecks:ST.gold,goldPassed:ST.goldOk,
      leaderboard:ST.cl.slice(0,12).map(c=>({key:c.builtin?'builtin:'+c.name:keyOut(c.id),name:c.name,formula:c.expr,agreement:c.agree,tau:c.tau})),
      birds:BIRDS.concat(D.species.filter(s=>!s.rej)).map(b=>{const s=birdStats(b);return{name:b.name,desc:b.desc,sightings:s.tot,bestCleaver:s.best?.c.name||null,rho:s.best?.r??null}})})},
@@ -878,10 +978,10 @@ $('impGo').addEventListener('click',async()=>{let d;try{d=JSON.parse($('impT').v
     $('impMsg').textContent='Imported '+add.length+' kiwis, '+addC.length+' Cleavers and '+its.length+' dissections.';}catch(e){$('impMsg').textContent=fail(e);}});
 
 /* ---------- routing ---------- */
-const VIEWS=['dissect','orchard','cleavers','birds','moderate','method'];
+const VIEWS=['dissect','orchard','cleavers','birds','bolinopsises','moderate','method'];
 function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dissect';
   document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
-  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});renderBoli();}
 addEventListener('hashchange',route);route();
 
 /* ---------- connect ---------- */
