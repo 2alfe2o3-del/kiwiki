@@ -53,6 +53,21 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .seg button{border:0;border-radius:0;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .why{margin-top:14px;padding:16px;border-radius:20px;background:var(--card);border:2px dashed var(--loud)}
+.tile svg{overflow:visible}
+.tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100% - 16px);padding:5px 14px;border-radius:999px;font:600 clamp(15px,2.2vw,20px)/1.2 Fredoka,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none;color:#16140d;background:#b9dd5c}
+.tag.l{background:#6b4a2b;color:#fff}.tag.e{background:var(--gold)}.tag small{display:block;font:italic 400 13px "Nunito Sans",sans-serif}
+.fx .rind{fill:none;stroke:#6b4a2b;stroke-width:.13}.fx .in{fill:none;stroke:#8cba2f;stroke-width:.42}.fx .fl{fill:#b9dd5c}.fx .co{fill:#f6f7e2}.fx .sd{fill:#1d1a12}
+.fx .bd{fill:#7a5532}.fx .ft{fill:none;stroke:#4c3219;stroke-width:.045;stroke-linecap:round}.fx .bk{fill:none;stroke:#f2c230;stroke-width:.085;stroke-linecap:round;stroke-linejoin:round}.fx .wv{fill:none;stroke:var(--loud);stroke-width:.05;stroke-linecap:round}
+.fx .ha{transform:translate(-.045px,-.075px)}.fx .hb{transform:translate(.045px,.075px)}.fx .dr,.fx .cut,.fx .wv{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.fx .ha{animation:ha .5s cubic-bezier(.2,1.7,.4,1) .1s both}.fx .hb{animation:hb .5s cubic-bezier(.2,1.7,.4,1) .1s both}
+@keyframes ha{from{transform:none}}@keyframes hb{from{transform:none}}
+.fx .cut{stroke:#fff;stroke-width:.06;stroke-linecap:round;stroke-dasharray:4.2;animation:cut .28s ease-out both}@keyframes cut{0%{opacity:1;stroke-dashoffset:4.2}70%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
+.fx .dr{animation:dr .75s cubic-bezier(.1,.7,.4,1) .12s both}@keyframes dr{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.fx .bird{animation:hop .3s ease-out .12s 3 both}@keyframes hop{0%,100%{transform:none}45%{transform:translateY(-.17px) rotate(-3deg)}}
+.fx .grow{transform-box:fill-box;animation:gr .3s cubic-bezier(.2,1.8,.4,1) .08s both}@keyframes gr{from{transform:scale(.2);opacity:0}}
+.fx .wv{animation:wv .5s ease-out both}@keyframes wv{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.tag{animation:tg .35s cubic-bezier(.2,1.7,.4,1) .15s both}@keyframes tg{from{opacity:0;transform:translate(-50%,16px) scale(.7)}}}
 .sea{background:#0c2a33;color:#e9f7f5;border-radius:28px;padding:clamp(14px,2vw,24px);display:grid;gap:12px;align-content:start}
 .sea .muted{color:#a9c9ca}
 .seas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:18px;align-items:start}
@@ -208,6 +223,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
     <button class="pri" id="next" disabled>Next</button>
     <button id="skip">Too close to call</button>
     <button id="undoD" disabled title="Undo your last answer (Z)">Undo</button>
+    <button id="fxB" aria-pressed="true">Effects on</button>
     <span class="muted" id="mine"></span>
   </div>
   <details id="mineBox"><summary id="mineSum">Your dissections</summary>
@@ -641,6 +657,30 @@ function deal(re){
   if(cur.link)$('hint').innerHTML='Missing link '+cur.link+' of '+qTot+'. Tap the rounder one. <a href="#bolinopsises">Back to the Bolinopsises</a>';
   requestAnimationFrame(()=>{cur.t0=performance.now();});
 }
+/* ---------- effects, shown only after an answer: sweeter -> sliced kiwi fruit, louder -> kiwi bird ---------- */
+let fxOn=true,fxId=0;try{fxOn=localStorage.getItem('kkk_fx')!=='0';}catch(e){}
+const drawFx=()=>{$('fxB').textContent='Effects '+(fxOn?'on':'off');$('fxB').setAttribute('aria-pressed',fxOn);};drawFx();
+$('fxB').addEventListener('click',()=>{fxOn=!fxOn;try{localStorage.setItem('kkk_fx',fxOn?'1':'0');}catch(e){}drawFx();});
+// outline as it is shown on screen (turned and resized)
+const placed=i=>{const a=cur.rot[i]*Math.PI/180,c=Math.cos(a)*cur.sc[i],d=Math.sin(a)*cur.sc[i];return KM.get(cur.ids[i]).pts.map(([x,y])=>[x*c-y*d,x*d+y*c])};
+const F=v=>v.toFixed(3);
+function fruitSvg(P){const n=++fxId,d=path(P),core=path(P.map(([x,y])=>[x*.24,y*.24]));let seeds='';
+  for(let k=0;k<96;k+=5){const x=P[k][0]*.45,y=P[k][1]*.45;if(inside([x,y],P)&&edist([x,y],P)>.2)seeds+=`<ellipse class="sd" cx="${F(x)}" cy="${F(y)}" rx=".075" ry=".035" transform="rotate(${F(Math.atan2(y,x)*180/Math.PI)} ${F(x)} ${F(y)})"/>`;}
+  const flesh=`<g clip-path="url(#fo${n})"><path class="fl" d="${d}"/>${inside([0,0],P)?`<path class="co" d="${core}"/>`:''}${seeds}<path class="in" d="${d}"/><path class="rind" d="${d}"/></g>`;
+  let drops='';for(let k=0;k<12;k++){const a=k/12*TAU+Math.random()*.4,r=1+Math.random()*.7;drops+=`<circle class="dr" r="${F(.03+Math.random()*.05)}" fill="${k%3?'#8cba2f':'#b9dd5c'}" style="--x:${F(Math.cos(a)*r)}px;--y:${F(Math.sin(a)*r)}px"/>`;}
+  return`<defs><clipPath id="fo${n}"><path d="${d}"/></clipPath><clipPath id="fa${n}"><path d="M-4 2.4L4 -2.4V-9H-4Z"/></clipPath><clipPath id="fb${n}"><path d="M-4 2.4L4 -2.4V9H-4Z"/></clipPath></defs>
+   <g class="ha"><g clip-path="url(#fa${n})">${flesh}</g></g><g class="hb"><g clip-path="url(#fb${n})">${flesh}</g></g>${drops}<path class="cut" d="M-1.8 1.08L1.8 -1.08"/>`}
+function birdSvg(P){const xs=P.map(q=>q[0]),side=Math.max(...xs)>-Math.min(...xs)?-1:1,h=P.reduce((m,q)=>q[0]*side-q[1]*.7>m[0]*side-m[1]*.7?q:m),l=Math.hypot(...h)||1;
+  const eye=[h[0]-h[0]/l*.2,h[1]-h[1]/l*.2],low=x=>P.reduce((m,q)=>q[1]-Math.abs(q[0]-x)*2>m[1]-Math.abs(m[0]-x)*2?q:m);
+  let ft='';for(let k=0;k<96;k+=3){const a=P[(k+95)%96],b=P[(k+1)%96],q=P[k],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/m,ny=-(b[0]-a[0])/m,r=.09+Math.random()*.08;ft+=`M${F(q[0]-nx*.1)} ${F(q[1]-ny*.1)}l${F(nx*(r+.1))} ${F(ny*(r+.1)+.05)}`;}
+  const legs=[-.22,.22].map(x=>{const q=low(x);return`M${F(q[0])} ${F(q[1]-.04)}v.26m-.1 .06l.1 -.06l.1 .06`}).join('');
+  const wv=[0,1,2].map(k=>`<path class="wv" d="M${F(h[0]+side*.5)} ${F(h[1]-.2)}q${F(side*.12)} .2 0 .4" style="--x:${F(side*(.2+k*.12))}px;--y:0px;animation-delay:${.15+k*.14}s"/>`).join('');
+  return`<g class="bird"><path class="bk grow" d="${legs}"/><path class="bd" d="${path(P)}"/><path class="ft grow" d="${ft}"/><path class="bk grow" d="M${F(h[0])} ${F(h[1])}q${F(side*.34)} .04 ${F(side*.46)} .34"/><circle cx="${F(eye[0])}" cy="${F(eye[1])}" r=".09" fill="#fff"/><circle cx="${F(eye[0]+side*.025)}" cy="${F(eye[1])}" r=".05" fill="#16140d"/></g>${wv}`}
+function effect(i,kind){if(!fxOn)return;const t=document.querySelectorAll('#arena .tile')[i],g=t?.querySelector('svg');if(!g)return;
+  if(kind!=='e'){g.classList.add('fx');g.innerHTML='<g transform="translate(0 -.2) scale(.88)">'+(kind==='s'?fruitSvg(placed(i)):birdSvg(placed(i)))+'</g>';}
+  const b=document.createElement('span');b.className='tag '+kind;b.textContent=KM.get(cur.ids[i]).name;t.append(b);}
+function nameBird(){const t=document.querySelector('#arena .tag.l');if(!t||mode!=='p')return;t.querySelector('small')?.remove();const tg=cur?.item?.tags||[];if(!tg.length)return;
+  const m=document.createElement('small');m.textContent=tg.map(id=>BIRDS.concat(D.species).find(b=>b.id===id)?.name).filter(Boolean).join(', ');t.append(m);}
 function choose(i){
   if(!cur||cur.done)return;cur.done=true;const rt=Math.round(performance.now()-cur.t0),ts=Date.now();
   const tiles=[...document.querySelectorAll('#arena .tile')];$('arena').classList.add('done');
@@ -648,6 +688,7 @@ function choose(i){
     cur.item={t:'p',a,b,w:cur.ids[i],rt,ra:Math.round(cur.rot[0]),rb:Math.round(cur.rot[1]),sa:+cur.sc[0].toFixed(2),sb:+cur.sc[1].toFixed(2),g:cur.g,tags:[],ts};
     drawChips();$('why').hidden=false;}
   else{tiles[i].classList.add('lose');cur.item={t:'o',k:cur.ids,o:cur.ids[i],rt,ts};}
+  cur.ids.forEach((_,k)=>effect(k,(mode==='p')===(k===i)?'s':'l'));
   if(cur.redo)cur.item.redo=1;hist.push({item:cur.item,q:cur,mode});
   if(myTier()!=='visitor'&&myTier()!=='muted'){if(sess.items.length>=CAP){note('You have reached '+CAP+' dissections — thank you! Further choices are not saved.',true);}else{sess.items.push(cur.item);save();}}
   myCount++;$('next').disabled=false;$('skip').disabled=true;$('mine').textContent='You have dissected '+myCount+' this visit'+(myTier()==='visitor'||myTier()==='muted'?' (not saved).':'.');drawMine();
@@ -656,14 +697,15 @@ function choose(i){
 function drawChips(){const all=BIRDS.concat(D.species.filter(s=>!s.rej));
   $('chips').innerHTML=all.map(b=>`<button aria-pressed="false" data-t="${esc(b.id)}" title="${esc(b.desc)}">${esc(b.name)} · ${esc(b.desc.split(' — ')[0])}</button>`).join('')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur?.item)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
-  const t=b.dataset.t,tg=cur.item.tags;if(on&&!tg.includes(t))tg.push(t);if(!on&&tg.includes(t))tg.splice(tg.indexOf(t),1);});
+  const t=b.dataset.t,tg=cur.item.tags;if(on&&!tg.includes(t))tg.push(t);if(!on&&tg.includes(t))tg.splice(tg.indexOf(t),1);nameBird();});
 $('arena').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)choose(+t.dataset.i)});
 $('arena').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('.tile');if(t){e.preventDefault();choose(+t.dataset.i);}}});
 $('next').addEventListener('click',()=>{if(cur?.item?.t==='p'&&cur.item.tags.length&&sess.items.includes(cur.item))save();deal();});
 $('skip').addEventListener('click',()=>{if(cur&&!cur.done&&mode==='p'&&!cur.g){const t=myTier();
     const it={t:'e',a:cur.ids[0],b:cur.ids[1],rt:Math.round(performance.now()-cur.t0),ts:Date.now()};if(cur.redo)it.redo=1;hist.push({item:it,q:cur,mode});
     if(t!=='visitor'&&t!=='muted'&&sess.items.length<CAP){sess.items.push(it);save();}
-    myCount++;drawMine();$('mine').textContent='Counted as a tie'+(t==='visitor'||t==='muted'?' (not saved).':'.');}
+    myCount++;drawMine();$('mine').textContent='Counted as a tie'+(t==='visitor'||t==='muted'?' (not saved).':'.');
+    if(fxOn&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const was=cur;cur.done=true;$('skip').disabled=true;$('arena').classList.add('done');effect(0,'e');effect(1,'e');setTimeout(()=>{if(cur===was)deal();},750);return;}}
   deal();});
 /* ---------- undo and remove your own answers ---------- */
 let hist=[],gone=[],mineN=12;
