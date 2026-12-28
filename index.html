@@ -61,7 +61,7 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .sea .nd{cursor:pointer}.sea .nd circle{fill:#17434e;stroke:#e9f7f5;stroke-width:1.5}.sea .nd path{fill:#f3f6e4}
 .sea .nd:focus-visible{outline:none}.sea .nd:focus-visible circle{stroke:var(--gold);stroke-width:5}
 .sea .cr{fill:none}.sea .cb{stroke-width:11;stroke-dasharray:2.5 6;opacity:.75}.sea .cl{stroke-width:2.5}
-.sea .sl.cb{stroke-dasharray:2.5 15;stroke-width:7}.sea .sl.cl{stroke-dasharray:7 7}.sea .eq{stroke:#fff;stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}.sea .pick .off{opacity:.13}
+.sea .sl.cb{stroke-dasharray:2.5 15;stroke-width:7}.sea .sl.cl{stroke-dasharray:7 7}.sea .eq{stroke:#fff;stroke-width:2;opacity:.5;stroke-dasharray:1 7;stroke-linecap:round}.sea .pick .off{opacity:.13}
 .ser{display:grid;gap:6px}
 .ser button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid #2b5964;border-radius:14px;background:transparent;color:#e9f7f5;font-weight:400;padding:8px 12px;line-height:1.35;overflow-wrap:anywhere}
 .ser button[aria-pressed=true]{border-color:var(--gold);background:#17434e}
@@ -317,18 +317,18 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   <ul style="padding-left:1.2em;margin:.6em 0;max-width:68ch">
     <li><b>a &lt; b</b>, full combs: b is sweeter, answered at the person’s usual speed or faster.</li>
     <li><b>a ≲ b</b>, sparse combs: b is sweeter, but people hesitated, so the two are probably close.</li>
-    <li><b>a ≈ b</b>, dotted bridge: a tie. People pressed “Too close to call”, or their answers cancel out.</li></ul>
+    <li><b>a ≈ b</b>, dotted bridge: a tie. People pressed “Too close to call”, or their answers cancel out. Ties count little: it takes more than four tie presses to outweigh one quick pick.</li></ul>
   <details><summary>How delay is counted</summary><p>Each answer is compared with that person’s own usual time, so slow and quick people count alike. Twice as slow counts half, down to a quarter. Answers under 0.3 s are treated as guesses and left out. Over 15 s is treated as a break, not as hesitation.</p></details>
   <div class="bar"><span id="bLab">Count a link when one side leads by</span>
     <div class="seg" role="group" aria-labelledby="bLab"><button data-lead="1" aria-pressed="true">1+ answers</button><button data-lead="2" aria-pressed="false">2+</button><button data-lead="3" aria-pressed="false">3+</button></div></div>
   <p class="muted" id="bSum"></p>
   <div class="seas" id="bJel"></div>
-  <div class="panel" style="margin-top:22px"><h3>Ties the series overrule</h3>
-    <p>Two kiwis can look equal side by side even though a series puts steps between them. Differences too small to see can still add up.</p>
-    <div class="ser" id="bTie" style="margin-top:10px"></div></div>
   <div class="panel" style="margin-top:22px"><h3>Knots</h3>
     <p>A knot is a loop, such as a &lt; b &lt; c &lt; a. No single circle-ness score can produce one, so knots that survive many answers would mean circle-ness has more than one dimension. With few answers, most knots are just slips.</p>
     <div class="ser" id="bKnot" style="margin-top:10px"></div></div>
+  <div class="panel" style="margin-top:22px"><h3>Ties the series overrule</h3>
+    <p>Two kiwis can look equal side by side even though a series puts steps between them. Differences too small to see can still add up.</p>
+    <div class="ser" id="bTie" style="margin-top:10px"></div></div>
 </div></section>
 
 <section data-view="moderate" class="band"><div class="wrap">
@@ -747,6 +747,7 @@ function renderKaren(){const K2=ST.kar;
    ${wa!=null?`<p style="margin-top:12px">Weakest link (<b>karenina</b>) agrees with the crowd ${(wa*100).toFixed(1)}% of the time; the all-round <b>average</b> ${(aa*100).toFixed(1)}%. ${wa>aa?'The principle is winning: one flaw seems to be enough to make a kiwi loud.':wa<aa?'The average is winning: people seem to forgive a flaw when the rest is round.':'A tie so far.'}</p>`:''}
    <p class="muted">Based on ${ST.pairs.length} dissections. With little data these numbers can swing.</p>`}
 /* ---------- Bolinopsises: crossing series (a<b<c<d, a<e<c, ...) grown from the crowd's pair answers ---------- */
+const TIEW=.25; // a tie press counts a quarter of a quick pick
 let lead=1,bSel=null,BJ=[],queue=[],qTot=0;
 const HUE=['#7df0e0','#ffd166','#ff9dbb','#a9bcff','#b8f26b','#ffb27a'];
 function growJellies(){
@@ -760,8 +761,8 @@ function growJellies(){
   for(const q of ST.pairs){if(q.g)continue;const v=wt(q);if(!v)continue;const o=cell(q),d=q.w===o.y?1:0;o.c[d]++;o.w[d]+=v;if(!q.redo&&okT(+q.rt))o.rt.push(+q.rt);}
   for(const q of ST.ties){if(+q.rt<300)continue;cell(q).q++;}
   const E=[],T=[];for(const o of net.values()){const d=o.c[1]>=o.c[0]?1:0,n=o.c[d]-o.c[1-d],w=o.w[d]-o.w[1-d];
-    if(n>=lead&&w>o.q)E.push({l:d?o.x:o.y,s:d?o.y:o.x,n,slow:o.w[d]/o.c[d]<.6,t:o.rt.length?med(o.rt)/1000:null});
-    else if((o.q&&o.q>=w)||(o.c[0]&&o.c[1]&&(n===0||w<=0)))T.push({a:o.x,b:o.y,said:o.q,split:o.c[0]&&o.c[1]?o.c:null});}
+    const tq=o.q*TIEW;if(n>=lead&&w>=tq)E.push({l:d?o.x:o.y,s:d?o.y:o.x,n,slow:o.w[d]/o.c[d]<.6,t:o.rt.length?med(o.rt)/1000:null});
+    else if((tq&&tq>w)||(o.c[0]&&o.c[1]&&(n===0||w<=0)))T.push({a:o.x,b:o.y,said:o.q,split:o.c[0]&&o.c[1]?o.c:null});}
   const adj=es=>{const m=new Map();for(const e of es){if(!m.has(e.l))m.set(e.l,[]);m.get(e.l).push(e);}return m};
   const path=(m,a,b,skip)=>{const from=new Map([[a,null]]),Q=[a];while(Q.length){const u=Q.shift();for(const e of m.get(u)||[]){if(e===skip||from.has(e.s))continue;from.set(e.s,u);if(e.s===b){const r=[b];let c=u;while(c!=null){r.push(c);c=from.get(c);}return r.reverse();}Q.push(e.s);}}return null};
   // 2. an edge that can be walked back round is part of a loop; loops are cut where they disagree with overall sweetness
@@ -781,13 +782,13 @@ function growJellies(){
     while(ser.length<5){L=longest();let b=null,bs=0;for(const u of nd){let c=L(u);if(c.length>6){const z=Math.max(0,Math.min(c.length-6,c.indexOf(u)-3));c=c.slice(z,z+6);}const sh=c.filter(x=>nd.has(x)).length;if(c.length<2||(c.length===2&&sh<2)||nd.size+c.length-sh>16)continue;const v=c.length+sh*2;if(v>bs){bs=v;b=c;}}
       if(!b)break;ser.push(b);b.forEach(x=>nd.add(x));take(b);}
     // tied kiwis: both on this jelly, or one floating beside it
-    const tie=[],sat=new Map();for(const t of T){const A1=nd.has(t.a),B1=nd.has(t.b);if(A1&&B1)tie.push(t);else if((A1||B1)&&(sat.size<4||sat.has(A1?t.b:t.a))){tie.push(t);const x=A1?t.b:t.a;if(!sat.has(x))sat.set(x,A1?t.a:t.b);}}
+    const tie=[],sat=new Map();for(const t of T){const A1=nd.has(t.a),B1=nd.has(t.b);if(A1&&B1)tie.push(t);else if((A1||B1)&&(sat.size<2||sat.has(A1?t.b:t.a))){tie.push(t);const x=A1?t.b:t.a;if(!sat.has(x))sat.set(x,A1?t.a:t.b);}}
     J.push({ser,nodes:[...nd],tie,sat});}
   const rel=new Map(E.map(e=>[e.l+'>'+e.s,e])),over=[];for(const t of T){const r=path(G,t.a,t.b)||path(G,t.b,t.a);if(r)over.push(r);}
   // 5. missing links: pairs inside a jelly that no series puts in order
   const tied=new Set(T.map(t=>pkey(t.a,t.b))),seen=new Set(sess.items.filter(i=>i.t==='p'||i.t==='e').map(i=>pkey(i.a,i.b)));
-  for(const j of J){j.miss=[];for(let a=0;a<j.nodes.length;a++)for(let b=a+1;b<j.nodes.length;b++){const x=j.nodes[a],y=j.nodes[b];if(!tied.has(pkey(x,y))&&!path(G,x,y)&&!path(G,y,x))j.miss.push([x,y]);}
-    j.todo=j.miss.filter(m=>!seen.has(pkey(...m))).sort((m,n)=>Math.abs(ST.bt.get(m[0])-ST.bt.get(m[1]))-Math.abs(ST.bt.get(n[0])-ST.bt.get(n[1])));}
+  for(const j of J){j.miss=[];for(let a=0;a<j.nodes.length;a++)for(let b=a+1;b<j.nodes.length;b++){const x=j.nodes[a],y=j.nodes[b];if(!path(G,x,y)&&!path(G,y,x))j.miss.push([x,y]);}
+    j.todo=j.miss.filter(m=>!seen.has(pkey(...m))).sort((m,n)=>tied.has(pkey(...m))-tied.has(pkey(...n))||Math.abs(ST.bt.get(m[0])-ST.bt.get(m[1]))-Math.abs(ST.bt.get(n[0])-ST.bt.get(n[1])));}
   return{E,R,J,T,rel,over,knots:[...knots.values()].sort((a,b)=>a.length-b.length)}}
 function drawJelly(j,ji,rel){
   const lv=new Map(),prev=new Map();for(const c of j.ser)for(let i=1;i<c.length;i++){if(!prev.has(c[i]))prev.set(c[i],[]);prev.get(c[i]).push(c[i-1]);}
@@ -817,7 +818,7 @@ function renderBoli(){if(!ST||!document.querySelector('[data-view=bolinopsises]'
   $('bJel').innerHTML=BJ.length?BJ.map((j,i)=>`<article class="sea" data-j="${i}"><div><h3>Bolinopsis ${i+1}</h3><span class="muted">${j.nodes.length} kiwis, ${j.ser.length} series${j.tie.length?', '+j.tie.length+(j.tie.length===1?' tie':' ties'):''}. Sweetest at the top.</span></div>
     <div class="scroll">${drawJelly(j,i,g.rel)}</div>
     <div class="ser">${j.ser.map((c,k)=>`<button data-s="${k}" aria-pressed="${!!bSel&&bSel.j===i&&bSel.s===k}"><i style="background:${HUE[k]}"></i><span>${c.map((u,q)=>(q?(g.rel.get(c[q-1]+'>'+u).slow?' ≲ ':' &lt; '):'')+nm(u)).join('')}</span></button>`).join('')}</div>${j.tie.length?`<div class="muted"><b>Ties:</b> ${j.tie.map(t=>nm(t.a)+' ≈ '+nm(t.b)).join(', ')}</div>`:''}
-    ${j.miss.length?`<div><button class="go" data-go ${j.todo.length?'':'disabled'}>${j.todo.length?'Judge '+Math.min(5,j.todo.length)+' missing link'+(Math.min(5,j.todo.length)===1?'':'s'):'You’ve judged every missing link'}</button> <span class="muted">${j.miss.length} pairs here have no order yet.</span></div>`:'<span class="muted">Every pair here is ordered or tied.</span>'}</article>`).join(''):'<div class="empty">Not enough answers for a series at this setting. Try 1+, or dissect some kiwis first.</div>';
+    ${j.miss.length?`<div><button class="go" data-go ${j.todo.length?'':'disabled'}>${j.todo.length?'Judge '+Math.min(5,j.todo.length)+' missing link'+(Math.min(5,j.todo.length)===1?'':'s'):'You’ve judged every missing link'}</button> <span class="muted">${j.miss.length} pairs here have no order yet.</span></div>`:'<span class="muted">Every pair here is in order.</span>'}</article>`).join(''):'<div class="empty">Not enough answers for a series at this setting. Try 1+, or dissect some kiwis first.</div>';
   $('bTie').innerHTML=g.over.slice(0,8).map(r=>`<span>${nm(r[0])} ≈ ${nm(r[r.length-1])}, yet ${r.map(nm).join(' &lt; ')}</span>`).join('')||'<span class="muted">None at this setting.</span>';
   $('bKnot').innerHTML=g.knots.slice(0,8).map(c=>`<span>${c.concat(c[0]).map(nm).join(' &lt; ')}</span>`).join('')||'<span class="muted">No knots at this setting.</span>';}
 {const V=document.querySelector('[data-view=bolinopsises]');
