@@ -83,6 +83,8 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .ring{position:absolute;z-index:4;pointer-events:none;border:4px solid #1f6fe5;border-radius:18px}.ring[hidden]{display:none}.ring b{position:absolute;right:14px;top:-15px;background:#1f6fe5;color:#fff;font-size:13px;line-height:1;padding:6px 9px;border-radius:6px;white-space:nowrap}.ring.w{border-style:dashed;border-width:3px}
 @media(max-width:600px){.tag{font-size:14px;bottom:6px;padding:4px 9px}.tag small{font-size:12px}}
 @media(max-width:700px){#tour{left:0;right:0;bottom:0;width:auto;border-width:2px 0 0;border-radius:16px 16px 0 0;max-height:54dvh;padding:8px 14px 12px;gap:7px;font-size:15px;line-height:1.42}#tour h2{font-size:20px}#tour button{padding:8px 13px}}
+.lang button{padding:6px 14px;font-size:15px}
+:root[lang=ko]{word-break:keep-all;overflow-wrap:break-word}:root[lang=ko] :is(h1,h2,h3,.q,.gt,.tag,blockquote){font-family:Fredoka,Jua,sans-serif!important;font-synthesis:none;line-height:1.2}
 .sea{background:#0c2a33;color:#e9f7f5;border-radius:28px;padding:clamp(14px,2vw,24px);display:grid;gap:12px;align-content:start}
 .sea .muted{color:#a9c9ca}
 .seas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:18px;align-items:start}
@@ -184,6 +186,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
     </svg>
   </div>
   <div class="card">
+    <div class="seg lang" role="group" aria-label="Language / 언어 / Langue" style="margin-bottom:20px"><button data-lang="en" lang="en">English</button><button data-lang="ko" lang="ko">한국어</button><button data-lang="fr" lang="fr">Français</button></div>
     <h2 style="font-size:28px">Sign in</h2>
     <p class="muted" style="margin-top:0">Sign in with Google to take part. Without an account you can look around.</p>
     <div id="gWait">Connecting…</div>
@@ -196,8 +199,8 @@ footer{background:var(--skin);color:#fff;font-size:14px}
       <div id="gForm" hidden>
         <label for="gAlias">Pen name</label>
         <input id="gAlias" maxlength="24" autocomplete="nickname" placeholder="e.g. Seed counter">
-        <p class="muted" style="margin:6px 0 0">Shown next to your kiwis, Cleavers and species. Your account name is seen only by Trusted members and Admins.</p>
-        <label id="gOkL" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px"><input type="checkbox" id="gOk" style="width:22px;height:22px;flex:none;margin-top:2px"><span>I agree that my choices, reaction times, device type (touch or mouse) and pen name are stored and may appear in anonymous research results. My Google name and email are not stored. If I am under 14, a parent or guardian has agreed.</span></label>
+        <p class="muted" style="margin:6px 0 0">Shown next to your kiwis, Cleavers and species. Your Google name is never shown to other people.</p>
+        <label id="gOkL" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px"><input type="checkbox" id="gOk" style="width:22px;height:22px;flex:none;margin-top:2px"><span>I agree that my choices, reaction times, device type (touch or mouse) and pen name are stored and may appear in anonymous research results. My Google name and email are never shown or included in results; only the site owner can see them, in the sign-in list. If I am under 14, a parent or guardian has agreed.</span></label>
         <div id="gErr" class="err"></div>
         <button class="pri" id="gEnter">Enter the orchard</button>
       </div>
@@ -209,7 +212,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
 <header class="band"><div class="wrap">
   <div><h1>KiwiKi'wiKi'wi</h1><p>Which shape feels more like a circle? Your quick answers become the ruler that every Cleaver is measured against.</p>
     <p style="margin-top:10px"><button class="badge" id="tier" title="Your account and pen name">Connecting…</button> <span id="tierWhy" style="font-size:14px"></span></p>
-    <p style="margin-top:12px"><button id="share">Share link</button> <span id="shareMsg" role="status" style="font-size:14px;margin-left:6px;overflow-wrap:anywhere;user-select:all"></span></p></div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div class="seg lang" role="group" aria-label="Language / 언어 / Langue"><button data-lang="en" lang="en">English</button><button data-lang="ko" lang="ko">한국어</button><button data-lang="fr" lang="fr">Français</button></div><button id="share">Share link</button> <span id="shareMsg" role="status" style="font-size:14px;margin-left:6px;overflow-wrap:anywhere;user-select:all"></span></div></div>
   <div class="stats" aria-live="polite">
     <div><b id="stK">–</b><span>kiwis</span></div>
     <div><b id="stD">–</b><span>dissections</span></div>
@@ -439,7 +442,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
   </div>
   <div class="panel" style="margin-top:22px">
     <h3>Data</h3>
-    <p>Public views show contributors only by the name they sign with. Device type (touch or mouse) and reaction times are stored with each dissection. Google names and email addresses are never stored; everyone is known only by their pen name. Each person can hold about 1,200 dissections. Copy everything for your own analysis:</p>
+    <p>Public views show contributors only by the name they sign with. Device type (touch or mouse) and reaction times are stored with each dissection. Google names and email addresses are never shown or exported; only the Owner can see them, in the sign-in list. Each person can hold about 1,200 dissections. Copy everything for your own analysis:</p>
     <div class="bar"><button id="copy">Copy all data as JSON</button><span id="copyMsg" class="muted"></span></div>
     <textarea id="dump" rows="6" hidden readonly aria-label="Data export"></textarea>
     <div id="imp" hidden>
@@ -453,6 +456,7 @@ footer{background:var(--skin);color:#fff;font-size:14px}
 <div id="ring" class="ring" aria-hidden="true" hidden><b></b></div><div id="ring2" class="ring w" aria-hidden="true" hidden><b></b></div>
 <div id="tour" role="region" aria-label="Guided tour" hidden></div>
 <footer class="band"><div class="wrap">Sweet = closer to the kiwi fruit (the circle). Loud = closer to the kiwi bird. Silhouettes only — no colour or texture to sway the eye.</div></footer>
+<script src="lang.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1126,7 +1130,7 @@ function loginLink(){if(location.hash!=='#login')return;history.replaceState(nul
 addEventListener('hashchange',loginLink);loginLink();
 $('share').addEventListener('click',async()=>{const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#login',say=t=>{$('shareMsg').textContent=t;};say('');
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:"KiwiKi'wiKi'wi",text:'Which shape feels more like a circle?',url});return;}catch(e){if(e?.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url);say('Link copied');setTimeout(()=>{if($('shareMsg').textContent==='Link copied')say('');},3000);}catch(e){say(url);}});
+  try{await navigator.clipboard.writeText(url);say('Link copied');clearTimeout(say.t);say.t=setTimeout(()=>say(''),3000);}catch(e){say(url);}});
 
 $('impGo').addEventListener('click',async()=>{let d;try{d=JSON.parse($('impT').value);}catch(e){$('impMsg').textContent='That isn\'t valid JSON.';return;}
   if(myTier()!=='owner'){$('impMsg').textContent='Only the Owner can import.';return;}const from=String(d.fromOwner||''),fix=v=>typeof v==='string'&&from?v.split('u:'+from+':').join('u:'+uid+':'):v;
@@ -1235,6 +1239,31 @@ let wipeT=0;$('gWipe').addEventListener('click',()=>{const b=$('gWipe');if(!wipe
   clearTimeout(wipeT);wipeT=0;b.textContent='Clear guide answers and tour';if(G.on)tourLeave();G=G0();saveG();tourDraw();});
 if(G.on){G.on=false;saveG();}guideOn=true;drawGuide();
 
+/* ---------- language: the page is written in English and translated as it is drawn (texts in lang.js) ---------- */
+const LX=window.KIWIKI_LANG||{T:[],P:[]},LI={ko:1,fr:2},LT=new Map(LX.T.map(r=>[r[0],r])),LP=LX.P.map(r=>[new RegExp(r[0]),r[1],r[2]]);
+// names people chose, and code, are never translated
+const LSKIP='.kc b,.tag,.nd,#lb .nm b,.pair b,.sea .ser,#detail h3,#species h3,code,#mineL b,.lang,#modR b,#modP b,script,style,textarea,.sea title',ATTR=['placeholder','title','aria-label'];
+let lang='en';
+const frSp=(t,l)=>l==='fr'?t.replace(/ ([?!:;»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):t;
+function tr(t,l){const k=t.replace(/\s+/g,' ').trim(),i=LI[l];if(!i||!k)return null;const hit=LT.get(k);if(hit)return frSp(hit[i],l);
+  for(const r of LP){const m=k.match(r[0]);if(m)return frSp(r[i].replace(/([$~])(\d)/g,(_,c,n)=>{const v=m[n]||'';return c==='~'?tr(v,l)??v:v;}),l);}return null}
+const flow=e=>e.childElementCount>0&&e.childElementCount<9&&[...e.children].every(c=>/^(B|I|CODE|A|BR)$/.test(c.tagName)&&!c.id&&!c.childElementCount);
+function trNode(n){
+  if(n.nodeType===3){const src=n.__to!=null&&n.data===n.__to?n.__en:n.data,o=tr(src,lang),to=o==null?src:src.match(/^\s*/)[0]+o+(src.trim()?src.match(/\s*$/)[0]:'');n.__en=src;n.__to=to;if(n.data!==to)n.data=to;return;}
+  if(n.nodeType!==1||n.matches(LSKIP)&&n.tagName!=='TEXTAREA')return;
+  for(const a of ATTR){const v=n.getAttribute(a);if(v==null)continue;const S=n.__at=n.__at||{},q=S[a],src=q&&q[1]===v?q[0]:v,to=tr(src,lang)??src;S[a]=[src,to];if(v!==to)n.setAttribute(a,to);}
+  if(n.tagName==='TEXTAREA')return;
+  if(n.__toH!=null&&n.innerHTML===n.__toH){if(n.__lg===lang)return;n.innerHTML=n.__enH;n.__toH=null;}
+  if(lang!=='en'&&flow(n)){const src=n.innerHTML,o=tr(src,lang);if(o!=null){n.__enH=src;n.innerHTML=o;n.__toH=n.innerHTML;n.__lg=lang;return;}}
+  for(const c of [...n.childNodes])trNode(c);}
+const trTop=n=>{const e=n.nodeType===3?n.parentElement:n;if(!e||!e.isConnected||e.closest(LSKIP))return;let q=e;while(q&&/^(B|I|CODE|A)$/.test(q.tagName)&&q.parentElement)q=q.parentElement;for(let a=q;a;a=a.parentElement)if(a.__toH!=null&&a.innerHTML===a.__toH)return;trNode(q);};
+new MutationObserver(L=>{if(lang==='en')return;const S=new Set();for(const m of L){if(m.type==='childList')S.add(m.target);else S.add(m.target.nodeType===3?m.target.parentElement:m.target);}for(const n of S)if(n)trTop(n);if(!$('tour').hidden)document.body.style.paddingBottom=$('tour').offsetHeight+24+'px';}).observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:ATTR});
+function setLang(l,keepIt){lang=LI[l]?l:'en';document.documentElement.lang=lang;if(keepIt)try{localStorage.setItem('kkk_lang',lang);}catch(e){}
+  if(lang==='ko'&&!$('juaF')){const f=document.createElement('link');f.id='juaF';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Jua&display=swap';document.head.append(f);}
+  trNode(document.body);document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));try{if(store)firebase.auth().languageCode=lang;}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang,true);freshClock();}});
+{let l=null;try{l=localStorage.getItem('kkk_lang');}catch(e){}setLang(l||((navigator.languages||[navigator.language]).map(x=>String(x).slice(0,2)).find(x=>x==='en'||LI[x])||'en'));}
+
 /* ---------- connect ---------- */
 rebuild();preview();
 const tm=setTimeout(()=>note('The shared orchard can\'t be reached yet. You can look around; choices are kept once it connects.',true),10000);
@@ -1242,7 +1271,7 @@ const sched=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(rebuild,120)}})(
 (async()=>{
   const cfg=window.KIWIKI_CONFIG||{},fb=cfg.firebase||{};
   if(!window.firebase||!fb.apiKey||/PASTE/.test(fb.apiKey)){clearTimeout(tm);ready=true;note('This copy of the site isn\'t connected to its database yet — see the README.',true);render();return;}
-  firebase.initializeApp(fb);store=firebase.firestore();try{store.settings({ignoreUndefinedProperties:true,merge:true});}catch(e){}
+  firebase.initializeApp(fb);store=firebase.firestore();try{firebase.auth().languageCode=lang;}catch(e){}try{store.settings({ignoreUndefinedProperties:true,merge:true});}catch(e){}
   OWNER=String(cfg.ownerUid||'').trim();roles.owner=OWNER;
   const err=e=>note('Live data stopped ('+(e?.code||'error')+'). Reload the page to reconnect.',true);
   for(const col of COLS)store.collection(col).onSnapshot(s=>{
