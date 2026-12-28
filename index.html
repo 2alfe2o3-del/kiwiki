@@ -193,7 +193,8 @@ footer{background:var(--skin);color:#fff;font-size:14px}
 </div></div>
 <header class="band"><div class="wrap">
   <div><h1>KiwiKi'wiKi'wi</h1><p>Which shape feels more like a circle? Your quick answers become the ruler that every Cleaver is measured against.</p>
-    <p style="margin-top:10px"><button class="badge" id="tier" title="Your account and pen name">Connecting…</button> <span id="tierWhy" style="font-size:14px"></span></p></div>
+    <p style="margin-top:10px"><button class="badge" id="tier" title="Your account and pen name">Connecting…</button> <span id="tierWhy" style="font-size:14px"></span></p>
+    <p style="margin-top:12px"><button id="share">Share link</button> <span id="shareMsg" role="status" style="font-size:14px;margin-left:6px;overflow-wrap:anywhere;user-select:all"></span></p></div>
   <div class="stats" aria-live="polite">
     <div><b id="stK">–</b><span>kiwis</span></div>
     <div><b id="stD">–</b><span>dissections</span></div>
@@ -1073,6 +1074,12 @@ $('gGoogle').addEventListener('click',async()=>{$('gGErr').textContent='';const 
 $('gOut').addEventListener('click',()=>{firebase.auth().signOut();try{sessionStorage.removeItem('kkk_in');}catch(e){}});$('tier').addEventListener('click',()=>showGate(true));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gate').hidden&&(myTier()==='visitor'||myAlias))done();});
 if(!entered)showGate(true);
+// A shared link ends in #login: it always opens the sign-in page, then the address goes back to normal.
+function loginLink(){if(location.hash!=='#login')return;history.replaceState(null,'',location.pathname+location.search+'#dissect');showGate(true);}
+addEventListener('hashchange',loginLink);loginLink();
+$('share').addEventListener('click',async()=>{const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#login',say=t=>{$('shareMsg').textContent=t;};say('');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:"KiwiKi'wiKi'wi",text:'Which shape feels more like a circle?',url});return;}catch(e){if(e?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);say('Link copied');setTimeout(()=>{if($('shareMsg').textContent==='Link copied')say('');},3000);}catch(e){say(url);}});
 
 $('impGo').addEventListener('click',async()=>{let d;try{d=JSON.parse($('impT').value);}catch(e){$('impMsg').textContent='That isn\'t valid JSON.';return;}
   if(myTier()!=='owner'){$('impMsg').textContent='Only the Owner can import.';return;}const from=String(d.fromOwner||''),fix=v=>typeof v==='string'&&from?v.split('u:'+from+':').join('u:'+uid+':'):v;
